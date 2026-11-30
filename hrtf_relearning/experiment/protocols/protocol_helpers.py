@@ -103,52 +103,86 @@ def review_block(new_figs, label=''):
     return decision['go_on']
 
 def collect_demographics(subject, force=False, age_range=AGE_RANGE):
-    """Ask for age and gender once per participant and store them on the pkl.
+    """Ask for age, gender and place of birth once per participant; store on the pkl.
 
-    Idempotent: if ``subject.demographics`` is already filled it prints what is
-    there and returns, unless ``force=True``. Safe to leave at the top of every
-    protocol, so whichever session a participant starts with collects it.
+    Idempotent per field: whatever is already in ``subject.demographics`` is
+    printed and kept, and only the MISSING fields are asked for. So a record
+    from before place of birth was collected gets just that one question.
+    ``force=True`` re-asks everything. Safe to leave at the top of every
+    protocol (HRIR_Recording, learning_transfer, ...), so whichever session a
+    participant starts with collects it.
 
-    Stored as ``subject.demographics`` and mirrored into the JSON archive:
-    ``{'age': int, 'gender': str, 'gender_input': str, 'recorded': isoformat}``.
-    The raw keypress is kept alongside the expanded label so a coding decision
-    can always be revisited.
+    Stored as ``subject.demographics`` and mirrored into the JSON archive::
+
+        {'age': int, 'gender': str, 'gender_input': str,
+         'birth_country': str, 'birth_city': str,
+         'recorded': isoformat, 'updated': isoformat}
+
+    The raw gender keypress is kept alongside the expanded label so a coding
+    decision can always be revisited. Place of birth is free text, stored
+    verbatim; country and city are separate fields so HRTFs can be grouped by
+    country without parsing. Blank = 'not stated'. ``recorded`` is when the
+    record was first created; ``updated`` is set when missing fields are added
+    to an existing record later.
     """
     import datetime
 
-    existing = getattr(subject, 'demographics', None) or {}
-    if existing and not force:
+    existing = dict(getattr(subject, 'demographics', None) or {})
+    if force:
+        existing = {}
+    missing = [k for k in ('age', 'gender', 'birth_country', 'birth_city')
+               if k not in existing]
+    if not missing:
         print(f"demographics on file for {subject.id}: "
-              f"age {existing.get('age')}, gender {existing.get('gender')}"
+              f"age {existing.get('age')}, gender {existing.get('gender')}, "
+              f"born {existing.get('birth_city')}, {existing.get('birth_country')}"
               f"  (force=True to re-enter)")
         return existing
 
     print(f"\n--- demographics for {subject.id} ---")
-    while True:
-        raw = input(f"Age (years, {age_range[0]}-{age_range[1]}): ").strip()
-        try:
-            age = int(raw)
-        except ValueError:
-            print("  please enter a whole number")
-            continue
-        if not age_range[0] <= age <= age_range[1]:
-            print(f"  outside {age_range[0]}-{age_range[1]} — re-enter, or "
-                  f"widen age_range if that is genuinely the age")
-            continue
-        break
+    if existing:
+        print(f"  on file: " + ", ".join(f"{k} {existing[k]}" for k in
+                                        ('age', 'gender', 'birth_country',
+                                         'birth_city') if k in existing))
+    new = {}
+    if 'age' in missing:
+        while True:
+            raw = input(f"Age (years, {age_range[0]}-{age_range[1]}): ").strip()
+            try:
+                age = int(raw)
+            except ValueError:
+                print("  please enter a whole number")
+                continue
+            if not age_range[0] <= age <= age_range[1]:
+                print(f"  outside {age_range[0]}-{age_range[1]} — re-enter, or "
+                      f"widen age_range if that is genuinely the age")
+                continue
+            break
+        new['age'] = age
 
-    raw_gender = input("Gender [f]emale / [m]ale / [d]iverse / free text / "
-                       "blank = not stated: ").strip()
-    gender = GENDER_CODES.get(raw_gender.lower(), raw_gender)
+    if 'gender' in missing:
+        raw_gender = input("Gender [f]emale / [m]ale / [d]iverse / free text / "
+                           "blank = not stated: ").strip()
+        new['gender'] = GENDER_CODES.get(raw_gender.lower(), raw_gender)
+        new['gender_input'] = raw_gender
 
-    subject.demographics = {
-        'age': age,
-        'gender': gender,
-        'gender_input': raw_gender,
-        'recorded': datetime.datetime.now().isoformat(timespec='seconds'),
-    }
+    if 'birth_country' in missing:
+        new['birth_country'] = (input("Country of birth (blank = not stated): ")
+                                .strip() or 'not stated')
+    if 'birth_city' in missing:
+        new['birth_city'] = (input("City / place of birth (blank = not stated): ")
+                             .strip() or 'not stated')
+
+    now = datetime.datetime.now().isoformat(timespec='seconds')
+    if existing:
+        new['updated'] = now
+    else:
+        new['recorded'] = now
+    subject.demographics = {**existing, **new}
     subject.write()
-    print(f"Recorded: age {age}, gender {gender}\n")
+    d = subject.demographics
+    print(f"Recorded: age {d.get('age')}, gender {d.get('gender')}, "
+          f"born {d.get('birth_city')}, {d.get('birth_country')}\n")
     return subject.demographics
 
 

@@ -22,7 +22,8 @@ class Subject:
     id : str
         Subject identifier; also the folder name under RESULTS_DIR.
     demographics : dict
-        Age, gender and when they were recorded. Empty for records created
+        Age, gender, place of birth (country, city) and when they were
+        recorded. Empty for records created
         before demographics were collected; fill with
         ``protocol_helpers.collect_demographics(subject)``.
     donor_screen : dict

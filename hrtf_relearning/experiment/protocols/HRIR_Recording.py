@@ -46,7 +46,7 @@ from hrtf_relearning.experiment.protocols.protocol_helpers import collect_demogr
 from hrtf_relearning.experiment.misc.system_volume import set_windows_volume
 import json
 
-SUBJECT_ID   = ('ABI')          # edit per participant
+SUBJECT_ID   = ('TK')          # edit per participant
 REFERENCE_ID = 'ref_17.11'   # fresh id -> step 0b records it; reused id -> loaded
 # ref_17.11: new left mic (replaced 2026-11-17), ~4 dB less sensitive than the
 # right one, flat in shape. Participants recorded before that stay on ref_10.11.
@@ -121,7 +121,7 @@ hrir = record_hrir(
     equalize_dome  = EQUALIZE_DOME,
     head_radius    = HEAD_RADIUS,
     show           = SHOW,
-    overwrite_rec  = False,
+    overwrite_rec  = True,
     overwrite_hrir = True,
 )
 

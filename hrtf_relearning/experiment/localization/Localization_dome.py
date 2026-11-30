@@ -15,7 +15,7 @@ import slab
 import freefield
 import datetime
 import logging
-
+logging.getLogger().setLevel(logging.INFO)
 import hrtf_relearning
 from hrtf_relearning.experiment.localization.localization_helpers.make_sequence import make_sequence
 from hrtf_relearning.experiment.localization.localization_helpers.stimulus import (

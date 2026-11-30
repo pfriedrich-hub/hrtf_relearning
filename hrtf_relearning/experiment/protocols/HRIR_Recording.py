@@ -10,6 +10,8 @@ needed (e.g. redo the dome localization, rerun VR localization on a
 different headphone profile).
 
 Steps:
+    -. Demographics               (age, gender, place of birth; once per participant)
+    0. Acoustic head radius
     1. Record (or load) HRIR
     2. Calibrate headphones       (mics still in)
     3. Acoustic sanity check      (dome speaker vs HRIR rendering, spectrum comparison)  [optional]
@@ -40,6 +42,7 @@ from hrtf_relearning.hrtf.record.fit_head_radius import (
 from hrtf_relearning.hrtf.record.calibration.calibrate_headphones import calibrate_headphones
 from hrtf_relearning.utils import paths
 from hrtf_relearning.experiment.learning_transfer import session_checks   # print-only reminders
+from hrtf_relearning.experiment.protocols.protocol_helpers import collect_demographics
 from hrtf_relearning.experiment.misc.system_volume import set_windows_volume
 import json
 
@@ -77,6 +80,13 @@ slab.set_default_samplerate(FS)
 freefield.set_logger('info')
 subject = hr.Subject(SUBJECT_ID)
 
+
+
+# %% demographics (once per participant) -----------------------------------------
+# Age, gender, place of birth -- stored on the subject pkl/JSON under the same ID
+# as the SOFA folder, so HRTFs can be compared across them later. Only asks for
+# fields not yet on file; force=True to re-enter.
+collect_demographics(subject)
 
 # %% step 0: acoustic head radius ----------------------------------------------
 # Mics already in the ears. Records the horizontal row, fits the sphere whose ITDs match this listener

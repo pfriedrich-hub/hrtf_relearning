@@ -33,7 +33,7 @@ class LocalizationDomeFull(LocalizationDome):
 
 
 # %% settings
-SUBJECT_ID = 'Maria_Molds'
+SUBJECT_ID = 'Maria_Free_Ears'
 LOC_SETTINGS = {
     'targets_per_speaker': 2,
     'min_distance': 15,

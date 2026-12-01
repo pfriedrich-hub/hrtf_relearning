@@ -1,6 +1,9 @@
 import multiprocessing as mp
 import hrtf_relearning as hr
 import datetime
+import signal
+import sys
+import threading
 import time
 import slab
 from hrtf_relearning.experiment.analysis.localization.localization_analysis import *
@@ -11,6 +14,7 @@ from hrtf_relearning.experiment.localization.localization_helpers.make_sequence 
 from pythonosc import udp_client
 from hrtf_relearning.experiment.misc import audio_device
 from hrtf_relearning.experiment.misc import meta_motion
+from hrtf_relearning.experiment.misc import proc_utils
 from hrtf_relearning.hrtf.binsim.hrtf2binsim import hrtf2binsim
 from hrtf_relearning.experiment.misc.response_pad import get_pad
 from hrtf_relearning.utils import paths
@@ -18,6 +22,52 @@ from hrtf_relearning.hrtf.binsim.filter_lookup import nearest_filter_idx
 
 logging.getLogger().setLevel('INFO')
 ROOT = hr.PATH
+
+# PID of the running pybinsim worker, so a worker orphaned by a crashed or
+# killed console is found and stopped before the next run (it would otherwise
+# keep the OSC ports and the audio device).
+BINSIM_PID_FILE = paths.BINSIM_DIR / 'binsim_worker.pid'
+# UDP ports pyBinSim's OSC server binds (we send to 10000 and 10003).
+BINSIM_OSC_PORTS = (10000, 10001, 10002, 10003)
+
+
+def kill_stale_binsim():
+    """Stop a pybinsim worker left over from an earlier run, if any."""
+    proc_utils.kill_stale(BINSIM_PID_FILE, 'pybinsim worker')
+    # also catches workers started without a PID file (older runs, Training_AR)
+    proc_utils.free_udp_ports(BINSIM_OSC_PORTS, 'pybinsim worker')
+
+
+def stop_binsim_worker(proc, timeout=3):
+    """Stop the pybinsim worker and all its child processes."""
+    if proc is None:
+        return
+    if proc.is_alive():
+        if sys.platform == 'win32':
+            # terminate() would leave any children pybinsim started running
+            proc_utils.kill_tree(proc.pid)
+        else:
+            proc.terminate()
+        proc.join(timeout)
+    if proc.is_alive():
+        proc_utils.kill_tree(proc.pid)
+        proc.join(timeout)
+    if proc.is_alive():
+        logging.error(f'pybinsim worker (pid {proc.pid}) did not stop')
+        return
+    logging.info('pybinsim stopped')
+    BINSIM_PID_FILE.unlink(missing_ok=True)
+
+
+def halt_sensor(sensor, timeout=5):
+    """Disconnect the motion sensor without letting a stuck BLE call hang us."""
+    if sensor is None:
+        return
+    t = threading.Thread(target=sensor.halt, name='sensor-halt', daemon=True)
+    t.start()
+    t.join(timeout)
+    if t.is_alive():
+        logging.error(f'Motion sensor did not disconnect within {timeout} s')
 
 class Localization:
     """
@@ -117,19 +167,23 @@ class Localization:
         # the console) rather than preflight_or_exit()'s SystemExit.
         audio_device.preflight()
 
-        # init pybinsim
-        self.osc_client_1 = self._make_osc_client(port=10000)
-        self.osc_client_2 = self._make_osc_client(port=10003)
-        self.binsim_ready = mp.Event()
-        self.binsim_worker = mp.Process(target=self._binsim_stream,
-                                        args=(self.hrir_name, self.binsim_ready))
-        self.binsim_worker.start()
-
-        # init motion sensor
-        self.motion_sensor = self.init_sensor()
-        time.sleep(.2)
-
+        self.binsim_worker = None
+        self.motion_sensor = None
         try:
+            # init pybinsim
+            kill_stale_binsim()
+            self.osc_client_1 = self._make_osc_client(port=10000)
+            self.osc_client_2 = self._make_osc_client(port=10003)
+            self.binsim_ready = mp.Event()
+            self.binsim_worker = mp.Process(target=self._binsim_stream,
+                                            args=(self.hrir_name, self.binsim_ready))
+            self.binsim_worker.start()
+            BINSIM_PID_FILE.write_text(str(self.binsim_worker.pid))
+
+            # init motion sensor
+            self.motion_sensor = self.init_sensor()
+            time.sleep(.2)
+
             # Sensor init above runs while pybinsim loads; only now, before the
             # first OSC sound, do we have to know the receiver is up.
             self._wait_for_binsim()
@@ -146,17 +200,34 @@ class Localization:
             plot_elevation_response(self.sequence, filepath=plot_dir)
             plot_localization(self.sequence, report_stats=['elevation', 'azimuth'], filepath=plot_dir)
         finally:
-            self.motion_sensor.halt()
-            try:  # mute before killing so the audio stream stops cleanly
-                self.osc_client_2.send_message('/pyBinSimLoudness', 0)
-                time.sleep(0.1)
-            except Exception:
-                pass
-            self.binsim_worker.terminate()
-            self.binsim_worker.join(timeout=3)
-            if self.binsim_worker.is_alive():  # SIGTERM wasn't enough — force-kill
-                self.binsim_worker.kill()
-                self.binsim_worker.join()
+            self.shutdown()
+
+    def shutdown(self):
+        """Mute and stop every pybinsim process, then disconnect the sensor.
+
+        Runs from run()'s finally on normal end, error or Ctrl+C. A second
+        Ctrl+C while it runs is ignored, so cleanup always completes. Safe to
+        call again by hand if a console was left in a bad state.
+        """
+        try:
+            old_handler = signal.signal(signal.SIGINT, signal.SIG_IGN)
+        except ValueError:      # not the main thread
+            old_handler = None
+        try:
+            client = getattr(self, 'osc_client_2', None)
+            if client is not None:  # mute first so the stream stops cleanly
+                try:
+                    client.send_message('/pyBinSimLoudness', 0)
+                    time.sleep(0.1)
+                except Exception:
+                    pass
+            stop_binsim_worker(getattr(self, 'binsim_worker', None))
+            self.binsim_worker = None
+            halt_sensor(getattr(self, 'motion_sensor', None))
+            self.motion_sensor = None
+        finally:
+            if old_handler is not None:
+                signal.signal(signal.SIGINT, old_handler)
 
     # Seconds to wait after pyBinSim reports its OSC receiver is up, to let the
     # audio stream open before the first sound is sent.
@@ -239,6 +310,11 @@ class Localization:
 
     @staticmethod
     def _binsim_stream(hrir_name, ready=None):
+        # Ctrl+C in the console reaches this child too (Windows sends it to the
+        # whole process group); let only the parent handle it and terminate us,
+        # instead of the audio callback dying mid-stream
+        import signal
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
         import pybinsim
         pybinsim.logger.setLevel(logging.ERROR)
         binsim = pybinsim.BinSim(paths.BINSIM_DIR / hrir_name / f'{hrir_name}_test_settings.txt')

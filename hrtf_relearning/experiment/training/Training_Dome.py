@@ -137,7 +137,8 @@ REGIONS = {
     # elevation only (target_size stays the azimuth half-width), every hit is
     # worth one point, and the game ends without the high-score / buzzer sound.
     'midline': dict(azimuth_range=(0, 0),        elevation_range=(-37.5, 37.5), min_dist=25,
-                    target_size_el=1, double_score=False, game_over_sounds=False),
+                    target_size_el=1, double_score=False, game_over_sounds=False,
+                    ignore_azimuth=True),
 }
 
 # Outside the target window the pulse train never goes continuous: with a
@@ -153,6 +154,8 @@ DEFAULT_SETTINGS = dict(
                             # the window is a box: |d_az| <= target_size and
                             # |d_el| <= target_size_el
     target_time=0.5,        # s the pose must stay inside the window to score
+    ignore_azimuth=False,   # True -> the sensor's azimuth is ignored: distance,
+                            # pulse rate and window use elevation only
     n_repeats=2,            # presentations of every speaker per game (random order);
                             # no trial or game time limit -- a trial runs until
                             # the target is found or Esc skips it
@@ -459,7 +462,7 @@ class TrainingDome:
             trial_timer = now - t0
             pose = self.motion_sensor.get_pose()
             trace.append((now, float(pose[0]), float(pose[1])))
-            distance = angular_distance(pose, self.target)
+            distance = self._distance(pose)
             self._write_interval(pose)
             if self.settings['verbose']:
                 print(f'head pose: azimuth {pose[0]:6.1f}, elevation {pose[1]:6.1f}'
@@ -561,9 +564,18 @@ class TrainingDome:
         freefield.write(tag='source', value=1, processors=['RX81', 'RX82'])
         self._interval_written = None
 
+    def _distance(self, pose):
+        """Pose-to-target distance; elevation only with `ignore_azimuth`."""
+        if self.settings.get('ignore_azimuth'):
+            return abs(float(pose[1]) - self.target[1])
+        return angular_distance(pose, self.target)
+
     def in_window(self, pose):
         """True if `pose` is inside the target window (see `target_size_el`)."""
         el_size = self.settings.get('target_size_el')
+        if self.settings.get('ignore_azimuth'):
+            return self._distance(pose) <= (el_size if el_size is not None
+                                            else self.settings['target_size'])
         if el_size is None:
             return angular_distance(pose, self.target) <= self.settings['target_size']
         d_az = (float(pose[0]) - self.target[0] + 180.0) % 360.0 - 180.0
@@ -579,7 +591,7 @@ class TrainingDome:
         if self.in_window(pose):
             interval = 0.0
         else:
-            distance = angular_distance(pose, self.target)
+            distance = self._distance(pose)
             # with a narrowed elevation window, start the ramp at ITS edge, or
             # the pulse sits flat between target_size_el and target_size
             ramp = self.settings

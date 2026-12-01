@@ -46,7 +46,7 @@ from hrtf_relearning.experiment.protocols.protocol_helpers import collect_demogr
 from hrtf_relearning.experiment.misc.system_volume import set_windows_volume
 import json
 
-SUBJECT_ID   = ('MSc')          # edit per participant
+SUBJECT_ID   = ('TN')          # edit per participant
 REFERENCE_ID = 'ref_17.11'   # fresh id -> step 0b records it; reused id -> loaded
 # ref_17.11: new left mic (replaced 2026-11-17), ~4 dB less sensitive than the
 # right one, flat in shape. Participants recorded before that stay on ref_10.11.
@@ -131,7 +131,7 @@ logging.info('--- Step 2: HP calibration ---')
 hp_filter = calibrate_headphones(SUBJECT_ID, 'DT990', N_REC_HP, SHOW, False, overwrite=True)
 
 # %% stimulus for every localization test in this file -------------------------
-STIM = 'ripple'            # -> 'ripple' once the depth is settled
+STIM = 'noise'            # -> 'ripple' once the depth is settled
 STIM_SETTINGS = {'rms_tilt': 3}        # empty = inherit localization_helpers.stimulus defaults
 
 # %% step 4: dome localization ---------------------------------------------------

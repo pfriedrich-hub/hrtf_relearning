@@ -3,21 +3,12 @@ import time
 import numpy
 from scipy.stats import zscore
 import logging
-import tempfile
-from pathlib import Path
-from hrtf_relearning.experiment.misc import proc_utils
 try:
     from mbientlab.warble import *
     from mbientlab.metawear import *
 except  ModuleNotFoundError:
     mbientlab = None
     logging.warning('Could not import mbientlab - working with motion sensor is disabled')
-
-# Python process currently connected to the sensor. A console that hung or was
-# closed without disconnecting keeps the COM port, so the next get_device()
-# kills that process first.
-SENSOR_OWNER_FILE = Path(tempfile.gettempdir()) / 'hrtf_metawear_owner.pid'
-
 
 class State:
     def __init__(self, device):
@@ -36,8 +27,6 @@ def get_device():
     Returns:
         (instance of Sensor): Object for handling the initialized sensor.
     """
-    proc_utils.kill_stale(SENSOR_OWNER_FILE, 'process holding the motion sensor')
-
     def handler(result):
         devices[result.mac] = result.name
     devices = {}
@@ -70,7 +59,6 @@ def get_device():
             device.connect()
         except:
             logging.debug('Connecting to motion sensor')
-    proc_utils.write_pid(SENSOR_OWNER_FILE)
     return device
 
 class Sensor:
@@ -287,26 +275,16 @@ class Sensor:
         Disconnect the motion sensor.
         """
         if self.state:
-            board = self.state.device.board
-            # every step on its own: one failing must not skip the disconnect
-            steps = (
-                ('stop fusion', lambda: libmetawear.mbl_mw_sensor_fusion_stop(board)),
-                ('unsubscribe', lambda: libmetawear.mbl_mw_datasignal_unsubscribe(
-                    libmetawear.mbl_mw_sensor_fusion_get_data_signal(board, SensorFusionData.EULER_ANGLE))),
-                ('debug disconnect', lambda: libmetawear.mbl_mw_debug_disconnect(board)),
-            )
-            for name, step in steps:
-                try:
-                    step()
-                except Exception:
-                    logging.exception(f'motion sensor halt: {name} failed')
+            libmetawear.mbl_mw_sensor_fusion_stop(self.state.device.board)
+            # unsubscribe to signal
+            signal = libmetawear.mbl_mw_sensor_fusion_get_data_signal(self.state.device.board, SensorFusionData.EULER_ANGLE)
+            libmetawear.mbl_mw_datasignal_unsubscribe(signal)
+            # disconnect
+            libmetawear.mbl_mw_debug_disconnect(self.state.device.board)
+            # while not sensor.device.is_connected:
             time.sleep(0.5)
-            try:
-                self.state.device.disconnect()
-            except Exception:
-                logging.exception('motion sensor halt: disconnect failed')
+            self.state.device.disconnect()
             self.state = None
-            proc_utils.clear_pid(SENSOR_OWNER_FILE)
             logging.info('Motion sensor disconnected')
 
     def set_fusion_mode(self, fusion_mode):

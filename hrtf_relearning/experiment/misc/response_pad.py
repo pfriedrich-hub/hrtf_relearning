@@ -118,8 +118,7 @@ class ResponsePad:
         self.on_press(button, pressed.set)
         try:
             if tick is None:
-                tick = lambda: None   # short waits below: on Windows an untimed
-                                      # Event.wait() can't be broken by Ctrl+C
+                return pressed.wait(timeout)
             t_end = None if timeout is None else time.monotonic() + timeout
             while not pressed.is_set():
                 tick()

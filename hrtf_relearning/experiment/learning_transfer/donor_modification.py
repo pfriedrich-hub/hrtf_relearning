@@ -504,10 +504,17 @@ class DonorModification:
         donor_ear = chosen.get("donor_ear")
 
         if not quiet:
-            print(f"\ndonor rank {chosen['rank']}: {chosen['donor']}   r_match "
-                  f"{chosen['r_match']:.2f} (target "
-                  f"{selection.TARGET_R_MATCH:.2f} ± {selection.TOLERANCE:.2f})"
-                  f"   ridge slope {chosen['ridge_slope']:+.2f}"
+            if chosen.get("selection_mode") == "ridge":
+                aim = (f"   ridge slope {chosen['ridge_slope']:+.2f} (target "
+                       f"{selection.TARGET_RIDGE_SLOPE:.3f} ± "
+                       f"{selection.RIDGE_TOLERANCE:.3f})   r_match "
+                       f"{chosen['r_match']:.2f}")
+            else:
+                aim = (f"   r_match {chosen['r_match']:.2f} (target "
+                       f"{selection.TARGET_R_MATCH:.2f} ± {selection.TOLERANCE:.2f})"
+                       f"   ridge slope {chosen['ridge_slope']:+.2f}")
+            print(f"\ndonor rank {chosen['rank']}: {chosen['donor']}"
+                  f"{aim}"
                   f"   cue strength {chosen['donor_strength']:.1f} dB"
                   f"   [{chosen['tier']}]")
             heard = donor_ear or self.trained_ear
@@ -624,13 +631,19 @@ class DonorModification:
                 band=selection.DEFAULT_BAND,
                 resolution=selection.DEFAULT_RESOLUTION,
                 max_ridge_slope=selection.MAX_RIDGE_SLOPE,
+                selection_mode=selection.SELECTION_MODE,
+                ridge_band=selection.RIDGE_BAND,
+                target_ridge_slope=selection.TARGET_RIDGE_SLOPE,
+                ridge_tolerance=selection.RIDGE_TOLERANCE,
                 pool=list(candidates),
                 fallback=chosen["fallback"],
-                scores={k: chosen[k] for k in ('r_match', 'ridge_slope',
-                                               'donor_strength')},
+                scores={k: chosen.get(k) for k in ('r_match', 'ridge_slope',
+                                                   'ridge_slope_core',
+                                                   'donor_strength')},
                 ranking=[{k: row.get(k) for k in ('donor', 'donor_ear', 'rank',
                                                   'tier', 'donor_strength',
                                                   'r_match', 'ridge_slope',
+                                                  'ridge_slope_core', 'distance',
                                                   'eligible', 'in_band')}
                          for row in rows],
                 **extra)

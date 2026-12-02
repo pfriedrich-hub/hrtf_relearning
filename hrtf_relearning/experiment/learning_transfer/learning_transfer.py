@@ -1030,12 +1030,6 @@ def show_status(subject):
     print("-" * 70)
 
 
-
-
-
-
-
-
 # %% status check (rerun anytime) --------------------------------------------
 subject = hr.Subject(SUBJECT_ID)
 collect_demographics(subject)      # once per participant; skipped if on file
@@ -1108,8 +1102,6 @@ for key in FINAL_ORDER:
 # %% DAY 2 ONLY: baseline A -- trained ear, same loc (redo individually) -----
 baseline_A = run_phase("baseline_A", subject)
 donor_screening.check_baseline_A(baseline_A, subject)
-
-
 
 # %% days 3..: 1. PRE-training test --------------------------------------------
 subject = hr.Subject(SUBJECT_ID)

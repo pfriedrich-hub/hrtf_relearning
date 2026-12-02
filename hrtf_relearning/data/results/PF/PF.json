@@ -14383,6 +14383,1238 @@
         "el_excursion": 22.93359375,
         "n_reversals": 0
       }
+    },
+    {
+      "trial_idx": 49,
+      "game_idx": 1,
+      "trial_in_game": 1,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211587.4201267,
+      "t_end": 1796211595.0540652,
+      "trial_duration": 7.633938550949097,
+      "game_clock": 6.754211187362671,
+      "duration": 6.754211187362671,
+      "target": [
+        0.0,
+        -20.828125
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 10.0,
+        "offset_el": 3.595703125,
+        "spread_az": 0.0,
+        "spread_el": 0.046875,
+        "stable": 1.0,
+        "residual": 0.08203125,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 365,
+        "sample_rate": 47.769486947709176,
+        "duration": 7.619926929473877,
+        "start_az": 0.125,
+        "start_el": -0.052734375,
+        "latency": 1.0834510326385498,
+        "initial_error": 137.9055182312357,
+        "initial_el_correct": 0.0,
+        "min_distance": 1.6547752868592158,
+        "time_to_target": 6.391873359680176,
+        "path_length": 123.12447612910996,
+        "path_efficiency": 0.19199011058881535,
+        "peak_speed": 108.39267551868905,
+        "mean_speed": 16.15822267965123,
+        "el_excursion": 48.140625,
+        "n_reversals": 4
+      }
+    },
+    {
+      "trial_idx": 50,
+      "game_idx": 1,
+      "trial_in_game": 2,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211596.6747103,
+      "t_end": 1796211606.7000659,
+      "trial_duration": 10.025355577468872,
+      "game_clock": 16.75892949104309,
+      "duration": 16.75892949104309,
+      "target": [
+        -25.0,
+        -4.171875
+      ],
+      "score": 0,
+      "reached_target": false,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 10.125,
+        "offset_el": 2.892578125,
+        "spread_az": 0.0,
+        "spread_el": 0.05859375,
+        "stable": 1.0,
+        "residual": 0.19555648822754673,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 481,
+        "sample_rate": 47.960399519058605,
+        "duration": 10.008256912231445,
+        "start_az": 0.0,
+        "start_el": -0.310546875,
+        "latency": 0.6464400291442871,
+        "initial_error": 40.86703964598924,
+        "initial_el_correct": 0.0,
+        "min_distance": 2.4407030237208294,
+        "time_to_target": 8.969449043273926,
+        "path_length": 148.6996837287077,
+        "path_efficiency": 0.1822559468275166,
+        "peak_speed": 107.08688859850203,
+        "mean_speed": 14.857700499971832,
+        "el_excursion": 35.4375,
+        "n_reversals": 5
+      }
+    },
+    {
+      "trial_idx": 51,
+      "game_idx": 1,
+      "trial_in_game": 3,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211608.8050442,
+      "t_end": 1796211618.8294916,
+      "trial_duration": 10.024447441101074,
+      "game_clock": 26.76188635826111,
+      "duration": 26.76188635826111,
+      "target": [
+        -17.0,
+        -33.34375
+      ],
+      "score": 0,
+      "reached_target": false,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 10.6875,
+        "offset_el": 2.701171875,
+        "spread_az": 0.1875,
+        "spread_el": 0.2333984375,
+        "stable": 1.0,
+        "residual": 0.6848314687753477,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 465,
+        "sample_rate": 46.33140268071955,
+        "duration": 10.014805793762207,
+        "start_az": -1.0625,
+        "start_el": 0.158203125,
+        "latency": 0.49958086013793945,
+        "initial_error": 31.342632781572252,
+        "initial_el_correct": 1.0,
+        "min_distance": 9.775320187371102,
+        "time_to_target": 2.9190425872802734,
+        "path_length": 239.2703345549974,
+        "path_efficiency": 0.4114807504464644,
+        "peak_speed": 427.8428995124419,
+        "mean_speed": 23.891659956504462,
+        "el_excursion": 51.796875,
+        "n_reversals": 5
+      }
+    },
+    {
+      "trial_idx": 52,
+      "game_idx": 1,
+      "trial_in_game": 4,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211620.9992063,
+      "t_end": 1796211631.106119,
+      "trial_duration": 10.106912612915039,
+      "game_clock": 35.990229845047,
+      "duration": 35.990229845047,
+      "target": [
+        -25.0,
+        12.5
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 11.125,
+        "offset_el": 3.3828125,
+        "spread_az": 0.0,
+        "spread_el": 0.2548828125,
+        "stable": 1.0,
+        "residual": 0.41095996403666335,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 466,
+        "sample_rate": 46.024748264023266,
+        "duration": 10.103260040283203,
+        "start_az": -0.5,
+        "start_el": -0.0546875,
+        "latency": 0.6038339138031006,
+        "initial_error": 31.048467858864502,
+        "initial_el_correct": 0.0,
+        "min_distance": 2.0893727565049276,
+        "time_to_target": 8.067037582397461,
+        "path_length": 141.61916779281165,
+        "path_efficiency": 0.21112380120185034,
+        "peak_speed": 177.91843498282432,
+        "mean_speed": 14.017175369945436,
+        "el_excursion": 19.203125,
+        "n_reversals": 2
+      }
+    },
+    {
+      "trial_idx": 53,
+      "game_idx": 1,
+      "trial_in_game": 5,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211632.382197,
+      "t_end": 1796211637.5089257,
+      "trial_duration": 5.126728773117065,
+      "game_clock": 40.23769474029541,
+      "duration": 40.23769474029541,
+      "target": [
+        -25.0,
+        -29.171875
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 10.8125,
+        "offset_el": 1.62646484375,
+        "spread_az": 0.3125,
+        "spread_el": 0.12646484375,
+        "stable": 1.0,
+        "residual": 0.4582193695336817,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 246,
+        "sample_rate": 47.965905333378394,
+        "duration": 5.107794761657715,
+        "start_az": -1.0625,
+        "start_el": 0.19873046875,
+        "latency": 0.45882415771484375,
+        "initial_error": 89.43538439676854,
+        "initial_el_correct": 0.0,
+        "min_distance": 1.42144567694302,
+        "time_to_target": 3.8819448947906494,
+        "path_length": 125.49600035115131,
+        "path_efficiency": 0.38307593477766233,
+        "peak_speed": 114.60806452269628,
+        "mean_speed": 24.569507234942634,
+        "el_excursion": 54.0,
+        "n_reversals": 2
+      }
+    },
+    {
+      "trial_idx": 54,
+      "game_idx": 1,
+      "trial_in_game": 6,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211638.404421,
+      "t_end": 1796211644.275648,
+      "trial_duration": 5.871227025985718,
+      "game_clock": 45.22991752624512,
+      "duration": 45.22991752624512,
+      "target": [
+        -25.0,
+        12.5
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 11.0,
+        "offset_el": 2.43359375,
+        "spread_az": 0.0,
+        "spread_el": 0.03515625,
+        "stable": 1.0,
+        "residual": 0.397824283014813,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 267,
+        "sample_rate": 45.40642348647272,
+        "duration": 5.85820198059082,
+        "start_az": -0.75,
+        "start_el": -0.24609375,
+        "latency": 0.3742802143096924,
+        "initial_error": 3.9076551202115324,
+        "initial_el_correct": 1.0,
+        "min_distance": 3.0787594523809423,
+        "time_to_target": 4.753292083740234,
+        "path_length": 98.84166506803722,
+        "path_efficiency": 0.33665410957878683,
+        "peak_speed": 123.56759386911037,
+        "mean_speed": 16.872355271381185,
+        "el_excursion": 23.4140625,
+        "n_reversals": 5
+      }
+    },
+    {
+      "trial_idx": 55,
+      "game_idx": 1,
+      "trial_in_game": 7,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211645.369375,
+      "t_end": 1796211649.1433556,
+      "trial_duration": 3.7739806175231934,
+      "game_clock": 47.75994563102722,
+      "duration": 47.75994563102722,
+      "target": [
+        0.0,
+        -25.0
+      ],
+      "score": 2,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 10.875,
+        "offset_el": 2.662109375,
+        "spread_az": 0.0,
+        "spread_el": 0.046875,
+        "stable": 1.0,
+        "residual": 0.13805153943025228,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 179,
+        "sample_rate": 47.633726198724126,
+        "duration": 3.7368481159210205,
+        "start_az": -0.375,
+        "start_el": 0.28515625,
+        "latency": 1.3588454723358154,
+        "initial_error": 3.5020882446270662,
+        "initial_el_correct": 1.0,
+        "min_distance": 0.3753253796707598,
+        "time_to_target": 2.9616267681121826,
+        "path_length": 58.40089732241956,
+        "path_efficiency": 0.759502081213247,
+        "peak_speed": 82.44647337932169,
+        "mean_speed": 15.6283840045839,
+        "el_excursion": 28.48046875,
+        "n_reversals": 1
+      }
+    },
+    {
+      "trial_idx": 56,
+      "game_idx": 1,
+      "trial_in_game": 8,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211650.0748725,
+      "t_end": 1796211655.3857532,
+      "trial_duration": 5.310880661010742,
+      "game_clock": 52.192317724227905,
+      "duration": 52.192317724227905,
+      "target": [
+        -25.0,
+        -8.328125
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 11.0,
+        "offset_el": 2.810546875,
+        "spread_az": 0.0,
+        "spread_el": 0.0576171875,
+        "stable": 1.0,
+        "residual": 0.18814991529362962,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 255,
+        "sample_rate": 47.91499953764987,
+        "duration": 5.301054000854492,
+        "start_az": 0.0,
+        "start_el": 0.041015625,
+        "latency": 0.7928218841552734,
+        "initial_error": 23.36830159528943,
+        "initial_el_correct": 0.0,
+        "min_distance": 0.5855206850797416,
+        "time_to_target": 2.5688092708587646,
+        "path_length": 95.69542873121173,
+        "path_efficiency": 0.47724278327535374,
+        "peak_speed": 108.42081549898626,
+        "mean_speed": 18.052151273272507,
+        "el_excursion": 30.515625,
+        "n_reversals": 2
+      }
+    },
+    {
+      "trial_idx": 57,
+      "game_idx": 1,
+      "trial_in_game": 9,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211656.462322,
+      "t_end": 1796211660.6721294,
+      "trial_duration": 4.209807395935059,
+      "game_clock": 55.522740602493286,
+      "duration": 55.522740602493286,
+      "target": [
+        0.0,
+        -25.0
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 11.875,
+        "offset_el": 2.822265625,
+        "spread_az": 0.125,
+        "spread_el": 0.037109375,
+        "stable": 1.0,
+        "residual": 0.955860652073115,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 202,
+        "sample_rate": 47.95760074306099,
+        "duration": 4.191202163696289,
+        "start_az": -1.375,
+        "start_el": -0.603515625,
+        "latency": 0.9387326240539551,
+        "initial_error": 174.6298685818095,
+        "initial_el_correct": 0.0,
+        "min_distance": 1.6712907857775678,
+        "time_to_target": 3.005000352859497,
+        "path_length": 82.91657093148632,
+        "path_efficiency": 0.37061919245564395,
+        "peak_speed": 98.13050672115813,
+        "mean_speed": 19.783481610526955,
+        "el_excursion": 42.59375,
+        "n_reversals": 2
+      }
+    },
+    {
+      "trial_idx": 58,
+      "game_idx": 1,
+      "trial_in_game": 10,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211661.6211267,
+      "t_end": 1796211667.175126,
+      "trial_duration": 5.553999423980713,
+      "game_clock": 60.198044538497925,
+      "duration": 60.198044538497925,
+      "target": [
+        -25.0,
+        0.0
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 11.75,
+        "offset_el": 3.51953125,
+        "spread_az": 0.125,
+        "spread_el": 0.1328125,
+        "stable": 1.0,
+        "residual": 0.3671875,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 266,
+        "sample_rate": 47.807649460928154,
+        "duration": 5.543045997619629,
+        "start_az": -0.25,
+        "start_el": -0.724609375,
+        "latency": 0.459212064743042,
+        "initial_error": 7.113506458164793,
+        "initial_el_correct": 1.0,
+        "min_distance": 1.3107840810852727,
+        "time_to_target": 4.567363739013672,
+        "path_length": 57.414294628890424,
+        "path_efficiency": 0.4845671313489407,
+        "peak_speed": 96.51103551038561,
+        "mean_speed": 10.357896119488466,
+        "el_excursion": 8.42578125,
+        "n_reversals": 1
+      }
+    },
+    {
+      "trial_idx": 59,
+      "game_idx": 1,
+      "trial_in_game": 11,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211668.5214794,
+      "t_end": 1796211676.542219,
+      "trial_duration": 8.020739555358887,
+      "game_clock": 67.33982396125793,
+      "duration": 67.33982396125793,
+      "target": [
+        -12.5,
+        -33.34375
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 11.875,
+        "offset_el": 2.701171875,
+        "spread_az": 0.125,
+        "spread_el": 0.05078125,
+        "stable": 1.0,
+        "residual": 0.2736675929225374,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 366,
+        "sample_rate": 45.6200783049028,
+        "duration": 8.000863075256348,
+        "start_az": -0.625,
+        "start_el": 0.49609375,
+        "latency": 0.7556514739990234,
+        "initial_error": 103.87337562090728,
+        "initial_el_correct": 0.0,
+        "min_distance": 1.8918513584581638,
+        "time_to_target": 7.457736968994141,
+        "path_length": 146.51522186140153,
+        "path_efficiency": 0.2826666491547185,
+        "peak_speed": 183.95273325825175,
+        "mean_speed": 18.31242710733519,
+        "el_excursion": 54.15625,
+        "n_reversals": 4
+      }
+    },
+    {
+      "trial_idx": 60,
+      "game_idx": 1,
+      "trial_in_game": 12,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211677.7203674,
+      "t_end": 1796211683.384169,
+      "trial_duration": 5.663801670074463,
+      "game_clock": 72.12542080879211,
+      "duration": 72.12542080879211,
+      "target": [
+        -33.25,
+        25.0
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 12.0,
+        "offset_el": 3.484375,
+        "spread_az": 0.0,
+        "spread_el": 0.451171875,
+        "stable": 1.0,
+        "residual": 0.3860325746379969,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 271,
+        "sample_rate": 47.84949682192648,
+        "duration": 5.642692565917969,
+        "start_az": -0.125,
+        "start_el": -0.318359375,
+        "latency": 0.33477187156677246,
+        "initial_error": 23.50987344552783,
+        "initial_el_correct": 1.0,
+        "min_distance": 2.44355218189115,
+        "time_to_target": 4.4799580574035645,
+        "path_length": 125.94651901816312,
+        "path_efficiency": 0.4419805669139617,
+        "peak_speed": 141.99530844430492,
+        "mean_speed": 22.32028726478629,
+        "el_excursion": 26.16015625,
+        "n_reversals": 3
+      }
+    },
+    {
+      "trial_idx": 61,
+      "game_idx": 1,
+      "trial_in_game": 13,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211684.2152393,
+      "t_end": 1796211689.3109648,
+      "trial_duration": 5.0957255363464355,
+      "game_clock": 76.34280896186829,
+      "duration": 76.34280896186829,
+      "target": [
+        -8.0,
+        -29.171875
+      ],
+      "score": 1,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 11.5,
+        "offset_el": 2.380859375,
+        "spread_az": 0.25,
+        "spread_el": 0.24609375,
+        "stable": 1.0,
+        "residual": 0.19256861665167724,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 222,
+        "sample_rate": 43.38256376424672,
+        "duration": 5.094212532043457,
+        "start_az": -0.375,
+        "start_el": 0.720703125,
+        "latency": 0.7098581790924072,
+        "initial_error": 123.72055316141126,
+        "initial_el_correct": 0.0,
+        "min_distance": 1.774452490382597,
+        "time_to_target": 3.9438424110412598,
+        "path_length": 113.07819894534876,
+        "path_efficiency": 0.337475377763011,
+        "peak_speed": 105.1736803943332,
+        "mean_speed": 22.197385412184474,
+        "el_excursion": 53.171875,
+        "n_reversals": 2
+      }
+    },
+    {
+      "trial_idx": 62,
+      "game_idx": 1,
+      "trial_in_game": 14,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211693.4356556,
+      "t_end": 1796211696.4968824,
+      "trial_duration": 3.0612268447875977,
+      "game_clock": 78.15992999076843,
+      "duration": 78.15992999076843,
+      "target": [
+        0.0,
+        12.5
+      ],
+      "score": 2,
+      "reached_target": true,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 13.25,
+        "offset_el": 3.384765625,
+        "spread_az": 0.0625,
+        "spread_el": 0.1875,
+        "stable": 1.0,
+        "residual": 0.4954358642212336,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 144,
+        "sample_rate": 46.967604801649465,
+        "duration": 3.044651746749878,
+        "start_az": -0.625,
+        "start_el": -0.78515625,
+        "latency": 0.0,
+        "initial_error": 93.7079999794775,
+        "initial_el_correct": 0.0,
+        "min_distance": 0.1171875,
+        "time_to_target": 1.385155200958252,
+        "path_length": 43.51026350746712,
+        "path_efficiency": 0.629341282508679,
+        "peak_speed": 81.0073055817305,
+        "mean_speed": 14.290719309331093,
+        "el_excursion": 17.6640625,
+        "n_reversals": 1
+      }
+    },
+    {
+      "trial_idx": 63,
+      "game_idx": 1,
+      "trial_in_game": 15,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211697.3906894,
+      "t_end": 1796211707.4149733,
+      "trial_duration": 10.02428388595581,
+      "game_clock": 88.16357946395874,
+      "duration": 88.16357946395874,
+      "target": [
+        -21.0,
+        -33.34375
+      ],
+      "score": 0,
+      "reached_target": false,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 12.75,
+        "offset_el": 2.94921875,
+        "spread_az": 0.0,
+        "spread_el": 0.001953125,
+        "stable": 1.0,
+        "residual": 0.0234375,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 463,
+        "sample_rate": 46.17849123466586,
+        "duration": 10.004657745361328,
+        "start_az": 0.0,
+        "start_el": 0.3515625,
+        "latency": 0.5607452392578125,
+        "initial_error": 75.20720613297863,
+        "initial_el_correct": 0.0,
+        "min_distance": 10.612320099329128,
+        "time_to_target": 2.9290900230407715,
+        "path_length": 155.275335920384,
+        "path_efficiency": 0.44147261635007934,
+        "peak_speed": 119.86428327830124,
+        "mean_speed": 15.520304629349026,
+        "el_excursion": 38.859375,
+        "n_reversals": 5
+      }
+    },
+    {
+      "trial_idx": 64,
+      "game_idx": 1,
+      "trial_in_game": 16,
+      "game_start_time": 1796211583.0179343,
+      "session_id": "02.12_12.38",
+      "t_start": 1796211713.4693213,
+      "t_end": 1796211715.3262784,
+      "trial_duration": 1.856957197189331,
+      "game_clock": 90.02053666114807,
+      "duration": 90.02053666114807,
+      "target": [
+        -8.0,
+        33.34375
+      ],
+      "score": 0,
+      "reached_target": false,
+      "condition": "ar",
+      "hrir_name": "PF_left",
+      "stim": "noise",
+      "stim_mode": "noise",
+      "stim_settings": {},
+      "stim_params": null,
+      "feedback_version": 3,
+      "settings": {
+        "target_size": 4.0,
+        "target_time": 0.5,
+        "min_dist": 30,
+        "game_time": 90,
+        "trial_time": 10,
+        "score_time": 3,
+        "gain": 0.07,
+        "azimuth_range": [
+          -35,
+          0
+        ],
+        "elevation_range": [
+          -35,
+          35
+        ],
+        "az_range": [
+          -35,
+          0
+        ],
+        "ele_range": [
+          -35,
+          35
+        ]
+      },
+      "calibration": {
+        "offset_az": 12.625,
+        "offset_el": 2.93359375,
+        "spread_az": 0.0,
+        "spread_el": 0.4814453125,
+        "stable": 1.0,
+        "residual": 0.7989021397557088,
+        "attempts": 1.0
+      },
+      "pose_metrics": {
+        "n_samples": 89,
+        "sample_rate": 47.56972184055622,
+        "duration": 1.8499162197113037,
+        "start_az": -0.875,
+        "start_el": 0.443359375,
+        "latency": 0.18694329261779785,
+        "initial_error": 144.95348647630263,
+        "initial_el_correct": 0.0,
+        "min_distance": 22.08484726040968,
+        "time_to_target": 1.8499162197113037,
+        "path_length": 28.046830194844134,
+        "path_efficiency": 0.8162638372016185,
+        "peak_speed": 64.20009934136661,
+        "mean_speed": 15.161135350886916,
+        "el_excursion": 15.228515625,
+        "n_reversals": 0
+      }
     }
   ]
 }

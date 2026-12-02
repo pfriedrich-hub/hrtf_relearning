@@ -275,15 +275,28 @@ class Sensor:
         Disconnect the motion sensor.
         """
         if self.state:
-            libmetawear.mbl_mw_sensor_fusion_stop(self.state.device.board)
+            # Each step in its own try, so one failure doesn't skip the disconnect.
+            try:
+                libmetawear.mbl_mw_sensor_fusion_stop(self.state.device.board)
+            except Exception:
+                logging.exception('Motion sensor: fusion stop failed')
             # unsubscribe to signal
-            signal = libmetawear.mbl_mw_sensor_fusion_get_data_signal(self.state.device.board, SensorFusionData.EULER_ANGLE)
-            libmetawear.mbl_mw_datasignal_unsubscribe(signal)
+            try:
+                signal = libmetawear.mbl_mw_sensor_fusion_get_data_signal(self.state.device.board, SensorFusionData.EULER_ANGLE)
+                libmetawear.mbl_mw_datasignal_unsubscribe(signal)
+            except Exception:
+                logging.exception('Motion sensor: unsubscribe failed')
             # disconnect
-            libmetawear.mbl_mw_debug_disconnect(self.state.device.board)
+            try:
+                libmetawear.mbl_mw_debug_disconnect(self.state.device.board)
+            except Exception:
+                logging.exception('Motion sensor: debug disconnect failed')
             # while not sensor.device.is_connected:
             time.sleep(0.5)
-            self.state.device.disconnect()
+            try:
+                self.state.device.disconnect()
+            except Exception:
+                logging.exception('Motion sensor: device disconnect failed')
             self.state = None
             logging.info('Motion sensor disconnected')
 

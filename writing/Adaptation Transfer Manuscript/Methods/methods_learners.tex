@@ -1,0 +1,47 @@
+% ---------------------------------------------------------------------------
+% Classification of learners. \input by methods.tex after Statistical analysis.
+% Rule settled with Paul 2026-12-02; implemented as group_learning.learner_change
+% (FINAL_DAY = 'mean', LEARNER_THRESHOLD). Numbers below are from the data as of
+% 2026-12-02 (25 participants who began training) -- update when the sample is
+% final.
+% ---------------------------------------------------------------------------
+
+\subsection{Classification of learners}\label{sec:learners}
+
+Whether a participant adapted was assessed in the trained condition only
+(trained ear, trained hemifield). For each participant, we computed the change
+in elevation gain (EG) and in polar error (PE) from the baseline test, run
+before the first training session, to the final training day. The final-day
+value was the mean of all post-training tests of the trained condition on that
+day, including block A of the final test battery. For one participant, the
+final battery took place on the day after the last training session, with no
+training in between; it was treated as part of the last training day. For
+another, the battery's block A was replaced by the post-training test
+completed minutes earlier, because the participant had been told before the
+battery that its blocks would probe the other ear and hemifield.
+
+Changes were judged against the test--retest variability of the localization
+measures. In a separate group of 15 listeners who completed repeated
+free-field localization blocks with unmodified ears over two to three sessions
+(Friedrich and Sch\"onwiesner, 2025), the within-listener standard deviation
+of a single block, scaled to the 75 trials used here, was 0.093 for EG and
+2.1$^\circ$ for PE, i.e., 0.13 and 3.0$^\circ$ for the difference between two
+blocks. A participant was classified as a learner if at least one measure
+improved by at least two standard deviations of a difference (EG increase
+$\geq 0.26$ or PE decrease $\geq 6.1^\circ$) while the other measure was not
+worse than at baseline. This allows adaptation to be expressed mainly in one
+measure without excluding participants whose second measure did not change.
+In participants who did not meet the criterion, the scatter of repeated
+trained-condition tests around their individual linear trend (EG 0.07,
+PE 1.8$^\circ$) was comparable to this external estimate, and any EG threshold
+between 0.19 and 0.28 yields the same classification. The criterion was
+defined after data collection and uses only the trained condition, so it is
+independent of the transfer conditions it is used to select for.
+
+Of the 25 participants who began training, 11 met the criterion. All of them
+met it on EG; two also met it on PE. No participant met it on PE alone.
+
+% TODO: replace the plain-text earmold reference with \citep{<key>} once the
+% earmold paper is in references.bib (it is not yet).
+% TODO: "defined after data collection" -- true for the rule's form; Paul to
+% confirm the sentence before submission.

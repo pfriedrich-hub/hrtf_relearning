@@ -1,0 +1,10 @@
+{
+  "note": "Start markers on the canvas (design.md, Start markers). az/el are world directions in deg, MEASURED once per rig (calibrate on the centre mark, point the laser at each marker, read the tracker); the values below are nominal until measured. p = share of training trials that start from the marker (design: centre 2/3, top and bottom 1/6 each). top/bottom are set to p=0 until their pins are on the canvas and measured. Colours: orange centre for now; planned green centre, blue top, red bottom.",
+  "rig": "VR Lab",
+  "measured": false,
+  "markers": {
+    "centre": {"colour": "orange", "az": 0.0, "el": 0.0, "p": 1.0},
+    "top":    {"colour": "blue",   "az": 0.0, "el": 15.0, "p": 0.0},
+    "bottom": {"colour": "red",    "az": 0.0, "el": -15.0, "p": 0.0}
+  }
+}

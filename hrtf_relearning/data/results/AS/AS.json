@@ -5,7 +5,10 @@
     "age": 30,
     "gender": "diverse",
     "gender_input": "d",
-    "recorded": "2026-08-18T11:49:24"
+    "recorded": "2026-08-18T11:49:24",
+    "birth_country": "germany",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "GS",
@@ -13,6 +16,7 @@
     "reason": "band",
     "timestamp": "2026-08-18T12:02:11"
   },
+  "donor_screen": {},
   "head_radius": null,
   "last_sequence": "AS_21.08_10-35_AS_donor_GS_env4_left",
   "localization": {

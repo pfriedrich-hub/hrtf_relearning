@@ -5,7 +5,10 @@
     "age": 34,
     "gender": "male",
     "gender_input": "m",
-    "recorded": "2026-11-10T09:52:56"
+    "recorded": "2026-11-10T09:52:56",
+    "birth_country": "germany",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "FD",

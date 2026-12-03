@@ -133,12 +133,51 @@ DEFAULT_RESOLUTION = 'filterbank'
 # the same for everyone, so the manipulation is one sentence in the methods.
 # ---------------------------------------------------------------------------
 N_KEEP = 4                    # envelope coefficients kept (Kulkarni & Colburn 1998)
+# RECOMPUTED 2026-12-02 on the 31-recording pool (+ ABI, MSc, TK). Measured:
+#
+#   per-EAR     n=1860 pairs | min -0.454 | Q1 0.303 | median 0.533 | Q3 0.678 | max 0.921
+#
+# 0.561 WAS ALREADY STALE before these three. DG and PT were added without a
+# recompute, and the 28-member pool they made implies 0.546 -- so of the -0.028
+# total, -0.015 was owed from that change and only -0.013 is new. Both values
+# sit inside the +-0.05 band so nothing was mis-selected in a way that matters,
+# but the audit's recompute is a CHECK THAT MUST BE ACTED ON, not a formality.
+#
+# ABI 0.63/9.5 deg (n=133), MSc 1.02/4.4 (n=128), TK 0.76/8.5 (n=126).
+#
+# THE LOWER TAIL KEEPS EXTENDING, now a trend rather than a quirk:
+# Q1 0.431 (17 recordings) -> 0.396 (26) -> 0.348 (28) -> 0.303 (31), while Q3
+# and the maximum barely move (0.674 -> 0.678, 0.870 -> 0.921). Growing the pool
+# does not add mid-range candidates; it adds weakly- and anti-correlated ear
+# pairs. That is the spread the still-open proposal below wants to sample, and
+# an argument for sampling rather than for re-centring a band that a quarter of
+# the pool now sits far below.
+#
+# ABI's DETAIL IS THE WEAKEST EVER ADDED: 1.89 dB left, 2.46 right, both under
+# the 2.66 dB the old acoustic floor sat at, and the left ear below anything
+# previously considered (MM-left 2.28 was the old low). At 1.89 dB she hands
+# over almost nothing -- the cue-removal-as-cue-replacement case the
+# `detail_strength` docstring warns about. Admissible because qualification is
+# behavioural (EG 0.63) and because BAND_RANK_BY='strength' now puts her last
+# inside a band rather than first, but a shortlist that reaches ABI-left has run
+# out of real candidates.
+#
+# MSc IS NOT pilot/MSc -- the fourth same-initials pair after AS, LS, PF and SK.
+# This pool's MSc is the 01.12 participant (EG 1.02, results/MSc/MSc.json);
+# pilot/MSc is from 07.07 and still has no qualifying block. The bare name
+# resolves to the participant folder, which is correct here.
+#
+# The frontal-ITD estimator looks fixed: head-radius residuals for these three
+# are 10.8, 5.7 and 7.4 us against 83-557 us for CO, JO and SHE in Oct/Nov, and
+# no new superseded copies have appeared since SHE.
+#
 # EXTENDED 2026-11-04 to 26 recordings (+ JO, SHE) and THE TARGET DID NOT MOVE:
 # median 0.561 before and after, n=1104 -> 1300 pairs, Q1 0.378 -> 0.396, Q3 and
 # max unchanged. Worth noting as a property of the pool rather than of these two
-# recordings: at 26 members a single addition no longer shifts the median, so
-# from here the constant is stable and the audit's recompute is a check rather
-# than a re-centring. JO 0.79/8.4 deg (n=129), SHE 0.84/5.7 (n=127).
+# recordings. WRONG, and corrected on 2026-12-02: that was one observation read
+# as a trend. DG and PT took the median to 0.546 and the next three to 0.533.
+# The median is not stable at this size; recompute it on every change.
+# JO 0.79/8.4 deg (n=129), SHE 0.84/5.7 (n=127).
 #
 # Both were rebuilt for the frontal-ITD fault before being added, which does NOT
 # affect anything this module reads: the fault and its fix are phase-only, and
@@ -286,7 +325,7 @@ N_KEEP = 4                    # envelope coefficients kept (Kulkarni & Colburn 1
 # `experiment/learning_transfer/dev/donor_pool_audit.py` does this and the behavioural
 # qualification together, and prints both edits ready to paste. Run it after a
 # recording week; it changes nothing by itself.
-TARGET_R_MATCH = 0.561        # perturbation size: the median r_match between
+TARGET_R_MATCH = 0.533        # perturbation size: the median r_match between
                               # QUALIFIED donor ears, i.e. a typical difference
                               # between two people whose own cue demonstrably
                               # works.
@@ -1522,9 +1561,15 @@ DONOR_POOL = ('CO', 'pilot/AGV', 'pilot/SW', 'pilot/VD', 'pilot/AH', 'FS', 'FD',
               'AM', 'IK', 'DA', 'EM', 'MM', 'SK', 'LP', 'JO', 'SHE',
               'DG',   # DG added 2026-11-16 for ME (Paul); own-HRTF native
                       # block 16.11 15-22, n=150: EG ~0.91 (plain fit)
-              'PT')   # PT added 2026-11-18 for ABI (Paul: same origin, none
+              'PT',   # PT added 2026-11-18 for ABI (Paul: same origin, none
                       # of the top-6 fit); own-HRTF native block 09.11 17-01,
                       # n=150: EG ~0.60 (plain fit) -- right at the floor
+              'ABI',  # added 2026-12-02; EG 0.63 / polar 9.5 deg, n=133.
+                      # WEAKEST DETAIL IN THE POOL: 1.89 dB left, 2.46 right.
+              'MSc',  # added 2026-12-02; EG 1.02 / 4.4 deg, n=128.
+                      # NOT pilot/MSc -- different person, see the note above.
+              'TK')   # added 2026-12-02; EG 0.76 / 8.5 deg, n=126. Strongest
+                      # detail added since TE: 4.03 dB left, 3.17 right.
 
 #: Donor EARS kept out of the pool while the recording itself stays in.
 #: Only meaningful with PER_EAR_SELECTION; a per-person pool cannot express it.

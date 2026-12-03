@@ -348,7 +348,9 @@ def subject_series(subject_id, aggregate=AGGREGATE, off_stimulus=OFF_STIMULUS,
     stim = _curve_stim(runs)
     min_trials = MIN_TRIALS_FRACTION * _curve_n_trials(runs)
 
+    alias = DATE_ALIAS.get(subject_id, {})
     last_day = extract_day(runs[-1][0]) if runs else None
+    last_day = alias.get(last_day, last_day)
     tests = TESTS if tests is None else tests
     battery_a = _final_battery_a(runs, metas, hrir, field, subject_id)
     final_a = battery_a if EXCLUDE_FINAL_2X2 else None
@@ -377,6 +379,7 @@ def subject_series(subject_id, aggregate=AGGREGATE, off_stimulus=OFF_STIMULUS,
     own_reference, dome_reference, post_reference = None, None, None
     for (key, seq), meta in zip(runs, metas):
         day = extract_day(key)
+        day = alias.get(day, day)
         if baseline_slot is not None and day == baseline_date:
             by_day.setdefault(baseline_slot, [])          # keeps the slot before its date
             if getattr(seq, 'phase', None) == 'baseline_A':

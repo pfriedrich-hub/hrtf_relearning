@@ -5,7 +5,10 @@
     "age": 36,
     "gender": "female",
     "gender_input": "f",
-    "recorded": "2026-10-13T11:57:33"
+    "recorded": "2026-10-13T11:57:33",
+    "birth_country": "germany",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "pilot/VD",

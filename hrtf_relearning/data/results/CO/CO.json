@@ -5,7 +5,10 @@
     "age": 25,
     "gender": "male",
     "gender_input": "m",
-    "recorded": "2026-10-13T09:47:55"
+    "recorded": "2026-10-13T09:47:55",
+    "birth_country": "germany",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "pilot/SW",

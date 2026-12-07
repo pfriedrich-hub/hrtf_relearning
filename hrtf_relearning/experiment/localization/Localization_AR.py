@@ -1,6 +1,7 @@
 import multiprocessing as mp
 import hrtf_relearning as hr
 import datetime
+import logging
 import signal
 import threading
 import time
@@ -127,19 +128,10 @@ class Localization:
 
         self.binsim_worker = None
         self.motion_sensor = None
-        self.osc_client_1 = self.osc_client_2 = None
-        # Esc (any window) aborts the run; checked while waiting for a button
-        self._abort = threading.Event()
-
-        def _on_press(key):
-            if key == keyboard.Key.esc:
-                self._abort.set()
-
-        self._esc_listener = keyboard.Listener(on_press=_on_press)
-        self._esc_listener.daemon = True
-        self._esc_listener.start()
-        logging.info('Press Esc to abort the run.')
         try:
+            self._start_esc_listener()
+            logging.info('Press Esc to abort the run.')
+
             # init pybinsim
             self.osc_client_1 = self._make_osc_client(port=10000)
             self.osc_client_2 = self._make_osc_client(port=10003)
@@ -170,62 +162,45 @@ class Localization:
         finally:
             self.shutdown()
 
-    def shutdown(self):
-        """Stop pybinsim, close the OSC sockets and disconnect the sensor, so
-        a new Localization can be run from the same console.
+    def _start_esc_listener(self):
+        """Global Esc listener (pynput): sets self._abort, which the next
+        button wait turns into AbortRun."""
+        from pynput import keyboard
 
-        Runs from run()'s finally on normal end, error or Ctrl+C; safe to call
-        again by hand. A second Ctrl+C while it runs is ignored.
+        def on_press(key):
+            if key == keyboard.Key.esc:
+                self._abort.set()
+
+        self._esc_listener = keyboard.Listener(on_press=on_press)
+        self._esc_listener.daemon = True
+        self._esc_listener.start()
+
+    def shutdown(self):
+        """Mute and stop every pybinsim process, then disconnect the sensor.
+
+        Runs from run()'s finally on normal end, error or Ctrl+C. A second
+        Ctrl+C while it runs is ignored, so cleanup always completes. Safe to
+        call again by hand if a console was left in a bad state.
         """
         try:
-            old_sigint = signal.signal(signal.SIGINT, signal.SIG_IGN)
+            old_handler = signal.signal(signal.SIGINT, signal.SIG_IGN)
         except ValueError:      # not the main thread
-            old_sigint = None
+            old_handler = None
         try:
-            listener = getattr(self, '_esc_listener', None)
-            if listener is not None:
-                listener.stop()
-                self._esc_listener = None
-            # 1) mute, then stop pybinsim (frees its OSC ports 10000-10003)
-            if getattr(self, 'osc_client_2', None) is not None:
+            client = getattr(self, 'osc_client_2', None)
+            if client is not None:  # mute first so the stream stops cleanly
                 try:
                     self.osc_client_2.send_message('/pyBinSimLoudness', 0)
                     time.sleep(0.1)
                 except Exception:
                     pass
-            worker = getattr(self, 'binsim_worker', None)
-            if worker is not None:
-                if worker.is_alive():
-                    worker.terminate()
-                    worker.join(timeout=3)
-                if worker.is_alive():   # terminate wasn't enough -- force-kill
-                    worker.kill()
-                    worker.join(timeout=3)
-                logging.info(f'pybinsim stopped (alive={worker.is_alive()})')
-                self.binsim_worker = None
-            # 2) close our OSC sending sockets
-            for client in (getattr(self, 'osc_client_1', None),
-                           getattr(self, 'osc_client_2', None)):
-                try:
-                    client._sock.close()
-                except Exception:
-                    pass
-            self.osc_client_1 = self.osc_client_2 = None
-            # 3) sensor: disconnect if connected, else stop a scan cut off by Ctrl+C
-            if getattr(self, 'motion_sensor', None) is not None:
-                try:
-                    self.motion_sensor.halt()
-                except Exception:
-                    logging.exception('motion sensor halt failed')
-                self.motion_sensor = None
-            else:
-                try:
-                    meta_motion.BleScanner.stop()
-                except Exception:
-                    pass
+            stop_binsim_worker(getattr(self, 'binsim_worker', None))
+            self.binsim_worker = None
+            halt_sensor(getattr(self, 'motion_sensor', None))
+            self.motion_sensor = None
         finally:
-            if old_sigint is not None:
-                signal.signal(signal.SIGINT, old_sigint)
+            if old_handler is not None:
+                signal.signal(signal.SIGINT, old_handler)
 
     # Seconds to wait after pyBinSim reports its OSC receiver is up, to let the
     # audio stream open before the first sound is sent.
@@ -267,7 +242,7 @@ class Localization:
         self.play_stimulus()
         time.sleep(self.stim.duration)
         # get response
-        self.wait_for_button(abort=getattr(self, '_abort', None))
+        self.wait_for_button()
         response = self.motion_sensor.get_pose()
         progress = self.sequence.this_n / len(self.sequence.conditions) * 100
         logging.info(f'{progress:.1f}% | Target: {self.target} | Response: {response}')
@@ -308,10 +283,8 @@ class Localization:
 
     @staticmethod
     def _binsim_stream(hrir_name, ready=None):
-        # Ctrl+C in the console reaches this child too (Windows sends it to the
-        # whole process group); let only the parent handle it and terminate us,
-        # instead of the audio callback dying mid-stream
-        import signal
+        # Ctrl+C / console interrupts belong to the main process; the worker is
+        # stopped by shutdown() via terminate().
         signal.signal(signal.SIGINT, signal.SIG_IGN)
         import pybinsim
         pybinsim.logger.setLevel(logging.ERROR)
@@ -372,14 +345,10 @@ class Localization:
     def wait_for_button(msg=None, abort=None):
         # Participant response: A on the gamepad, or Enter on a machine
         # without one (freefield PC) -- see misc/response_pad. `{key}` in msg
-        # is filled with whichever applies.
+        # is filled with whichever applies. `abort`: threading.Event; when set
+        # (Esc), the wait raises AbortRun.
         pad = get_pad()
-        # tick -> wait() polls in 50 ms steps, so Ctrl+C (in a terminal) and
-        # Esc (`abort`, set by run()'s key listener) both get through
-        def tick():
-            if abort is not None and abort.is_set():
-                raise AbortRun('Esc pressed -- run aborted')
-        pad.wait('A', msg.format(key=pad.label('A')) if msg else None, tick=tick)
+        pad.wait('A', msg.format(key=pad.label('A')) if msg else None)
 
 if __name__ == "__main__":
 

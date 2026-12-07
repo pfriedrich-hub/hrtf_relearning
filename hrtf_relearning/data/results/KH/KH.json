@@ -5,7 +5,10 @@
     "age": 29,
     "gender": "diverse",
     "gender_input": "d",
-    "recorded": "2026-11-02T12:58:32"
+    "recorded": "2026-11-02T12:58:32",
+    "birth_country": "poland",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "pilot/AH",

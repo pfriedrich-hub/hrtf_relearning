@@ -133,12 +133,51 @@ DEFAULT_RESOLUTION = 'filterbank'
 # the same for everyone, so the manipulation is one sentence in the methods.
 # ---------------------------------------------------------------------------
 N_KEEP = 4                    # envelope coefficients kept (Kulkarni & Colburn 1998)
+# RECOMPUTED 2026-12-02 on the 31-recording pool (+ ABI, MSc, TK). Measured:
+#
+#   per-EAR     n=1860 pairs | min -0.454 | Q1 0.303 | median 0.533 | Q3 0.678 | max 0.921
+#
+# 0.561 WAS ALREADY STALE before these three. DG and PT were added without a
+# recompute, and the 28-member pool they made implies 0.546 -- so of the -0.028
+# total, -0.015 was owed from that change and only -0.013 is new. Both values
+# sit inside the +-0.05 band so nothing was mis-selected in a way that matters,
+# but the audit's recompute is a CHECK THAT MUST BE ACTED ON, not a formality.
+#
+# ABI 0.63/9.5 deg (n=133), MSc 1.02/4.4 (n=128), TK 0.76/8.5 (n=126).
+#
+# THE LOWER TAIL KEEPS EXTENDING, now a trend rather than a quirk:
+# Q1 0.431 (17 recordings) -> 0.396 (26) -> 0.348 (28) -> 0.303 (31), while Q3
+# and the maximum barely move (0.674 -> 0.678, 0.870 -> 0.921). Growing the pool
+# does not add mid-range candidates; it adds weakly- and anti-correlated ear
+# pairs. That is the spread the still-open proposal below wants to sample, and
+# an argument for sampling rather than for re-centring a band that a quarter of
+# the pool now sits far below.
+#
+# ABI's DETAIL IS THE WEAKEST EVER ADDED: 1.89 dB left, 2.46 right, both under
+# the 2.66 dB the old acoustic floor sat at, and the left ear below anything
+# previously considered (MM-left 2.28 was the old low). At 1.89 dB she hands
+# over almost nothing -- the cue-removal-as-cue-replacement case the
+# `detail_strength` docstring warns about. Admissible because qualification is
+# behavioural (EG 0.63) and because BAND_RANK_BY='strength' now puts her last
+# inside a band rather than first, but a shortlist that reaches ABI-left has run
+# out of real candidates.
+#
+# MSc IS NOT pilot/MSc -- the fourth same-initials pair after AS, LS, PF and SK.
+# This pool's MSc is the 01.12 participant (EG 1.02, results/MSc/MSc.json);
+# pilot/MSc is from 07.07 and still has no qualifying block. The bare name
+# resolves to the participant folder, which is correct here.
+#
+# The frontal-ITD estimator looks fixed: head-radius residuals for these three
+# are 10.8, 5.7 and 7.4 us against 83-557 us for CO, JO and SHE in Oct/Nov, and
+# no new superseded copies have appeared since SHE.
+#
 # EXTENDED 2026-11-04 to 26 recordings (+ JO, SHE) and THE TARGET DID NOT MOVE:
 # median 0.561 before and after, n=1104 -> 1300 pairs, Q1 0.378 -> 0.396, Q3 and
 # max unchanged. Worth noting as a property of the pool rather than of these two
-# recordings: at 26 members a single addition no longer shifts the median, so
-# from here the constant is stable and the audit's recompute is a check rather
-# than a re-centring. JO 0.79/8.4 deg (n=129), SHE 0.84/5.7 (n=127).
+# recordings. WRONG, and corrected on 2026-12-02: that was one observation read
+# as a trend. DG and PT took the median to 0.546 and the next three to 0.533.
+# The median is not stable at this size; recompute it on every change.
+# JO 0.79/8.4 deg (n=129), SHE 0.84/5.7 (n=127).
 #
 # Both were rebuilt for the frontal-ITD fault before being added, which does NOT
 # affect anything this module reads: the fault and its fix are phase-only, and
@@ -286,7 +325,7 @@ N_KEEP = 4                    # envelope coefficients kept (Kulkarni & Colburn 1
 # `experiment/learning_transfer/dev/donor_pool_audit.py` does this and the behavioural
 # qualification together, and prints both edits ready to paste. Run it after a
 # recording week; it changes nothing by itself.
-TARGET_R_MATCH = 0.561        # perturbation size: the median r_match between
+TARGET_R_MATCH = 0.533        # perturbation size: the median r_match between
                               # QUALIFIED donor ears, i.e. a typical difference
                               # between two people whose own cue demonstrably
                               # works.
@@ -388,6 +427,38 @@ PER_EAR_SELECTION = True
 # Subjects already run are unaffected: their donors are pinned by
 # subject.active_donor, not recomputed.
 BAND_RANK_BY = 'strength'
+
+# SELECTION BY RIDGE SLOPE (2026-12-02, Paul's call). The band tier is now
+# defined on the ridge slope instead of r_match:
+#     eligible  = ridge_slope <= MAX_RIDGE_SLOPE
+#     in band   = |ridge_slope - TARGET_RIDGE_SLOPE| <= RIDGE_TOLERANCE
+# with the ridge measured over RIDGE_BAND (5.7-16 kHz) rather than DEFAULT_BAND.
+# r_match is still computed and reported, but no longer selects.
+#
+# WHY. Back-test on every tagged day-1 screen on disk (110 blocks, 21 listeners,
+# outcome = screen EG / own-HRTF EG, i.e. retained gain):
+#     r_match      5.7-11.3 kHz   rho -0.17 (within-listener -0.06)
+#     r_match      5.7-16   kHz   rho +0.02 (+0.05)
+#     ridge_slope  5.7-11.3 kHz   rho +0.24 (+0.11)
+#     ridge_slope  5.7-16   kHz   rho +0.43 (+0.33)
+# Binned on the 5.7-16 kHz ridge: below 0.20 a median 15-16% of gain is
+# retained and 18-33% of blocks meet "retained >= 30% and PE < 25 deg"; at
+# 0.35-0.50 the median is 42% and 72% of blocks meet it (n=18). The ridge is a
+# template-matching prediction of the old map's gain on the composite, which
+# is why it tracks retained gain; r_match correlates own vs donor detail WITHIN
+# each direction, so it is dominated by the direction-independent part of the
+# detail and says little about the elevation map. Donor detail above 11.3 kHz
+# is handed over by the composite but was invisible to the old band -- hence
+# the wider RIDGE_BAND. Caveat: the ridge is an argmax over 19 elevations, so
+# it is coarse; RIDGE_TOLERANCE is deliberately wide and the day-1 screen
+# still decides.
+#
+# Set SELECTION_MODE = 'r_match' to reproduce any ranking made before this
+# date. Subjects already run keep their donor (pinned by active_donor).
+SELECTION_MODE = 'ridge'
+RIDGE_BAND = (5657, 16000)
+TARGET_RIDGE_SLOPE = 0.425    # centre of the 0.35-0.50 bin above
+RIDGE_TOLERANCE = 0.075       # band = 0.35 .. 0.50, i.e. up to the gate
 
 MIN_CUE_GRADIENT = None       # DELIBERATELY OFF. `cue_gradient` is reported for
 MIN_CUE_MONOTONICITY = None   # every candidate but gates nothing, because over
@@ -1012,8 +1083,20 @@ def shortlist(subject_hrtf, candidates, target=TARGET_R_MATCH,
               max_ridge_slope=MAX_RIDGE_SLOPE, tolerance=TOLERANCE,
               trained_ear=None, min_cue_gradient=MIN_CUE_GRADIENT,
               min_cue_monotonicity=MIN_CUE_MONOTONICITY,
-              per_ear=PER_EAR_SELECTION, band_rank_by=BAND_RANK_BY):
+              per_ear=PER_EAR_SELECTION, band_rank_by=BAND_RANK_BY,
+              selection_mode=SELECTION_MODE, ridge_band=RIDGE_BAND,
+              target_ridge=TARGET_RIDGE_SLOPE,
+              ridge_tolerance=RIDGE_TOLERANCE):
     """Every candidate, ranked best-first by the selection rule.
+
+    ``selection_mode``
+        ``'ridge'`` (default since 2026-12-02, :data:`SELECTION_MODE`): the
+        ridge slope is measured over ``ridge_band`` and the band tier is
+        ``eligible`` AND ``|ridge_slope - target_ridge| <= ridge_tolerance``;
+        ``distance`` is then the distance in ridge slope. ``'r_match'``: the
+        rule as it was before, band on ``|r_match - target| <= tolerance``.
+        Rows always carry both ``r_match`` and, in ridge mode,
+        ``ridge_slope_core`` (the ridge over ``bandwidth``) for comparison.
 
     ``shortlist()[0]`` is the donor :func:`select_donor` returns; ``[1]`` and
     ``[2]`` are the principled 2nd and 3rd choices the in-session swap uses when
@@ -1130,6 +1213,14 @@ def shortlist(subject_hrtf, candidates, target=TARGET_R_MATCH,
                               'ridge_slope': delivered['ridge_slope']}
                 else:
                     scores.pop('per_ear')
+                if selection_mode == 'ridge':
+                    wide = pair_metrics(own_split, donor_split,
+                                        bandwidth=ridge_band,
+                                        resolution=resolution, donor_ear=side)
+                    wide_ridge = (wide['per_ear'][trained_ear]['ridge_slope']
+                                  if per_ear else wide['ridge_slope'])
+                    scores['ridge_slope_core'] = scores['ridge_slope']
+                    scores['ridge_slope'] = wide_ridge
                 strength = detail_strength(donor_split, bandwidth, resolution,
                                            ear=side if per_ear else None)
                 cue = cue_gradient(donor_split, bandwidth=bandwidth,
@@ -1148,10 +1239,20 @@ def shortlist(subject_hrtf, candidates, target=TARGET_R_MATCH,
                          'cue_per_ear': cue['per_ear'], **scores})
     if not rows:
         raise ValueError('no candidate donor could be scored')
+    if selection_mode not in ('ridge', 'r_match'):
+        raise ValueError(f"selection_mode must be 'ridge' or 'r_match', "
+                         f"got {selection_mode!r}")
     for row in rows:
-        row['distance'] = abs(row['r_match'] - target)
         row['eligible'] = bool(row['ridge_slope'] <= max_ridge_slope)
-        row['in_band'] = bool(row['eligible'] and row['distance'] <= tolerance)
+        if selection_mode == 'ridge':
+            row['distance'] = abs(row['ridge_slope'] - target_ridge)
+            row['in_band'] = bool(row['eligible']
+                                  and row['distance'] <= ridge_tolerance)
+        else:
+            row['distance'] = abs(row['r_match'] - target)
+            row['in_band'] = bool(row['eligible']
+                                  and row['distance'] <= tolerance)
+        row['selection_mode'] = selection_mode
         row['cue_ok'] = bool(
             (min_cue_gradient is None
              or row['cue_gradient'] >= min_cue_gradient)
@@ -1202,8 +1303,11 @@ def shortlist(subject_hrtf, candidates, target=TARGET_R_MATCH,
                    + sorted(rejected, key=lambda r: r['ridge_slope']))
         tier = 'widened'
         logger.warning(
-            'no candidate landed within %.2f of target %.2f — falling back to '
-            'nearest-to-target among ridge-eligible donors', tolerance, target)
+            'no candidate landed within %.2f of target %s %.3f — falling back '
+            'to nearest-to-target among ridge-eligible donors',
+            ridge_tolerance if selection_mode == 'ridge' else tolerance,
+            'ridge_slope' if selection_mode == 'ridge' else 'r_match',
+            target_ridge if selection_mode == 'ridge' else target)
     else:
         ordered = sorted(rejected, key=lambda r: r['ridge_slope'])
         tier = 'fallback'
@@ -1235,7 +1339,10 @@ def select_donor(subject_hrtf, candidates, target=TARGET_R_MATCH,
                  rank=0, trained_ear=None,
                  min_cue_gradient=MIN_CUE_GRADIENT,
                  min_cue_monotonicity=MIN_CUE_MONOTONICITY,
-                 per_ear=PER_EAR_SELECTION, band_rank_by=BAND_RANK_BY):
+                 per_ear=PER_EAR_SELECTION, band_rank_by=BAND_RANK_BY,
+                 selection_mode=SELECTION_MODE, ridge_band=RIDGE_BAND,
+                 target_ridge=TARGET_RIDGE_SLOPE,
+                 ridge_tolerance=RIDGE_TOLERANCE):
     """The per-subject donor choice — the ONLY thing that varies between subjects.
 
     Thin wrapper over :func:`shortlist`: returns ``(chosen_row, all_rows)`` with
@@ -1253,7 +1360,10 @@ def select_donor(subject_hrtf, candidates, target=TARGET_R_MATCH,
                      tolerance=tolerance, trained_ear=trained_ear,
                      min_cue_gradient=min_cue_gradient,
                      min_cue_monotonicity=min_cue_monotonicity,
-                     per_ear=per_ear, band_rank_by=band_rank_by)
+                     per_ear=per_ear, band_rank_by=band_rank_by,
+                     selection_mode=selection_mode, ridge_band=ridge_band,
+                     target_ridge=target_ridge,
+                     ridge_tolerance=ridge_tolerance)
     if rank >= len(rows):
         raise IndexError(f'requested donor rank {rank} but only {len(rows)} '
                          f'candidates were scored')
@@ -1451,9 +1561,15 @@ DONOR_POOL = ('CO', 'pilot/AGV', 'pilot/SW', 'pilot/VD', 'pilot/AH', 'FS', 'FD',
               'AM', 'IK', 'DA', 'EM', 'MM', 'SK', 'LP', 'JO', 'SHE',
               'DG',   # DG added 2026-11-16 for ME (Paul); own-HRTF native
                       # block 16.11 15-22, n=150: EG ~0.91 (plain fit)
-              'PT')   # PT added 2026-11-18 for ABI (Paul: same origin, none
+              'PT',   # PT added 2026-11-18 for ABI (Paul: same origin, none
                       # of the top-6 fit); own-HRTF native block 09.11 17-01,
                       # n=150: EG ~0.60 (plain fit) -- right at the floor
+              'ABI',  # added 2026-12-02; EG 0.63 / polar 9.5 deg, n=133.
+                      # WEAKEST DETAIL IN THE POOL: 1.89 dB left, 2.46 right.
+              'MSc',  # added 2026-12-02; EG 1.02 / 4.4 deg, n=128.
+                      # NOT pilot/MSc -- different person, see the note above.
+              'TK')   # added 2026-12-02; EG 0.76 / 8.5 deg, n=126. Strongest
+                      # detail added since TE: 4.03 dB left, 3.17 right.
 
 #: Donor EARS kept out of the pool while the recording itself stays in.
 #: Only meaningful with PER_EAR_SELECTION; a per-person pool cannot express it.
@@ -1708,12 +1824,17 @@ def report(rows, reference=None):
     and the next two are the alternates an in-session swap would move to.
     """
     tier = rows[0].get('tier') if rows else None
+    mode = rows[0].get('selection_mode', 'r_match') if rows else 'r_match'
+    if mode == 'ridge':
+        what = (f'ridge_slope ({RIDGE_BAND[0]/1000:.1f}-{RIDGE_BAND[1]/1000:.0f} kHz) '
+                f'within {RIDGE_TOLERANCE:.3f} of {TARGET_RIDGE_SLOPE:.3f}')
+    else:
+        what = f'r_match within {TOLERANCE:.2f} of target {TARGET_R_MATCH:.2f}'
     if tier == 'band':
-        print(f'selection tier: BAND — ridge collapsed AND r_match within '
-              f'{TOLERANCE:.2f} of target {TARGET_R_MATCH:.2f}')
+        print(f'selection tier: BAND — ridge <= {MAX_RIDGE_SLOPE:.2f} AND {what}')
     elif tier == 'widened':
-        print(f'selection tier: WIDENED — ridge collapsed but nothing within '
-              f'{TOLERANCE:.2f} of target r_match {TARGET_R_MATCH:.2f}')
+        print(f'selection tier: WIDENED — ridge <= {MAX_RIDGE_SLOPE:.2f} but '
+              f'nothing with {what}')
     elif tier == 'fallback':
         print(f'selection tier: FALLBACK — no candidate collapsed the ridge '
               f'(<= {MAX_RIDGE_SLOPE:.2f}); ranked by ridge slope. REPORT THIS.')

@@ -80,8 +80,6 @@ slab.set_default_samplerate(FS)
 freefield.set_logger('info')
 subject = hr.Subject(SUBJECT_ID)
 
-
-
 # %% demographics (once per participant) -----------------------------------------
 # Age, gender, place of birth -- stored on the subject pkl/JSON under the same ID
 # as the SOFA folder, so HRTFs can be compared across them later. Only asks for

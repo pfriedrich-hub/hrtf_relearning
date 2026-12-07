@@ -5,7 +5,10 @@
     "age": 29,
     "gender": "female",
     "gender_input": "f",
-    "recorded": "2026-09-07T15:28:54"
+    "recorded": "2026-09-07T15:28:54",
+    "birth_country": "iran",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "FS",
@@ -13,6 +16,7 @@
     "reason": "(no reason given; from None)",
     "timestamp": "2026-09-08T15:29:18"
   },
+  "donor_screen": {},
   "head_radius": null,
   "last_sequence": "GM_10.09_15-59_GM_donor_FS_env4_right_mirrored",
   "localization": {

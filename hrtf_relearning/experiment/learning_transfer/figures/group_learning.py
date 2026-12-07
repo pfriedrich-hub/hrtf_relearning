@@ -73,7 +73,7 @@ import hrtf_relearning as hr
 from hrtf_relearning.experiment.analysis.localization.localization_analysis import (
     _azimuth_span, is_degenerate, localization_accuracy, polar_error)
 from hrtf_relearning.experiment.analysis.localization.plot.elevation_learning import (
-    _is_analysable, condition_of_meta, extract_day, extract_seq_meta,
+    _is_analysable, condition_of_meta, extract_day as _extract_day, extract_seq_meta,
     parse_loc_key, transfer_block, trained_hemifield)
 from hrtf_relearning.utils import paths
 
@@ -99,7 +99,16 @@ TESTS = 'all'              # 'all' | 'pre' | 'post'
 #: the two metrics disagree, their two picks are averaged. 'post' never lets the
 #: battery's A in unless there is nothing else (the August protocol). Optimistic
 #: by construction (best of ~2 runs, final day only) — state it where reported.
-FINAL_DAY = 'best'         # 'best' | 'post'
+FINAL_DAY = 'mean'         # 'mean' | 'best' | 'post'
+#: 'mean' (since 2026-12-02, Paul): the final day's value is the MEAN of all its
+#: post-training tests of the trained condition, the final battery's A included
+#: and always counted as post-training (it follows the last training session --
+#: PT's battery ran a day later, see DATE_ALIAS). The basis of the learner rule.
+#: Participants whose battery A is a documented outlier keep it out:
+MEAN_SKIP_BATTERY_A = {
+    'SH': 'told before the battery that it probes the other ear/side; A ran first '
+          'in that uncertainty -- her 17:40 post-training test stands for it',
+}
 #: unlogged training is inferred when a test follows an earlier same-day test on
 #: the curve's composite by at least this long (FS's 29.07 was never logged)
 TRAINING_GAP = datetime.timedelta(minutes=30)
@@ -114,6 +123,21 @@ INVALID_RUNS = {
 RUN_START = {
     'AB': (11, 3),   # rerun from 03.11, left ear; the 06.-08.10 right-ear run is separate
 }
+#: A test day moved onto another day for the curve and the battery: {subject:
+#: {actual 'dd.mm': curve 'dd.mm'}}. PT's final 2x2 (13.11) ran a day after his
+#: last training day because training tired him; no training in between, so it
+#: counts as day 4 (Paul, 2026-12-02).
+DATE_ALIAS = {
+    'PT': {'13.11': '12.11'},
+}
+
+
+def extract_day(key):
+    """DD.MM of a localization key, with DATE_ALIAS applied for its subject."""
+    day = _extract_day(key)
+    return DATE_ALIAS.get(str(key).split('_')[0], {}).get(day, day)
+
+
 BLOCK_ORDER_CSV = (hr.PATH / 'experiment' / 'learning_transfer'
                    / 'learning_transfer_block_order.csv')
 SHOW = False
@@ -324,7 +348,9 @@ def subject_series(subject_id, aggregate=AGGREGATE, off_stimulus=OFF_STIMULUS,
     stim = _curve_stim(runs)
     min_trials = MIN_TRIALS_FRACTION * _curve_n_trials(runs)
 
+    alias = DATE_ALIAS.get(subject_id, {})
     last_day = extract_day(runs[-1][0]) if runs else None
+    last_day = alias.get(last_day, last_day)
     tests = TESTS if tests is None else tests
     battery_a = _final_battery_a(runs, metas, hrir, field, subject_id)
     final_a = battery_a if EXCLUDE_FINAL_2X2 else None
@@ -353,6 +379,7 @@ def subject_series(subject_id, aggregate=AGGREGATE, off_stimulus=OFF_STIMULUS,
     own_reference, dome_reference, post_reference = None, None, None
     for (key, seq), meta in zip(runs, metas):
         day = extract_day(key)
+        day = alias.get(day, day)
         if baseline_slot is not None and day == baseline_date:
             by_day.setdefault(baseline_slot, [])          # keeps the slot before its date
             if getattr(seq, 'phase', None) == 'baseline_A':
@@ -452,6 +479,8 @@ def subject_series(subject_id, aggregate=AGGREGATE, off_stimulus=OFF_STIMULUS,
         others = list(by_day.get(day) or [])
         if not others:
             chosen = [seq]
+        elif FINAL_DAY == 'mean':
+            chosen = others if subject_id in MEAN_SKIP_BATTERY_A else others + [seq]
         elif FINAL_DAY == 'best':
             chosen = _best_tests(others + [seq])
         else:
@@ -507,6 +536,31 @@ def subject_series(subject_id, aggregate=AGGREGATE, off_stimulus=OFF_STIMULUS,
         series[f'post_{name}'] = (extract(post_reference) if post_reference is not None
                                   else numpy.nan)
     return series
+
+
+#: Learner criterion (Paul, 2026-12-02). Change from the day-1 baseline A to the
+#: final day (FINAL_DAY = 'mean') on the post-training curve. Thresholds are two
+#: standard deviations of the difference between two 75-trial blocks, from the
+#: earmold ears-free test-retest repeats (single-block SD EG 0.093, PE 2.14 deg,
+#: x sqrt(2) for a difference). Learner = one measure improves by at least its
+#: threshold AND the other is not worse than at baseline.
+LEARNER_THRESHOLD = {'gain': 2 * 0.093 * 2 ** 0.5, 'polar': 2 * 2.14 * 2 ** 0.5}
+
+
+def learner_change(subject_id):
+    """(d_gain, d_polar, is_learner) for one participant; improvement positive.
+
+    Uses the post-training curve with the module's FINAL_DAY rule. Needs at
+    least a baseline and one later day, else returns (nan, nan, False).
+    """
+    s = subject_series(subject_id, tests='post')
+    gain, polar = s['gain'], s['polar']
+    if len(gain) < 2:
+        return numpy.nan, numpy.nan, False
+    d_gain, d_polar = float(gain[-1] - gain[0]), float(polar[0] - polar[-1])
+    learner = ((d_gain >= LEARNER_THRESHOLD['gain'] and d_polar >= 0)
+               or (d_polar >= LEARNER_THRESHOLD['polar'] and d_gain >= 0))
+    return d_gain, d_polar, bool(learner)
 
 
 def group_mean(series_list, key):

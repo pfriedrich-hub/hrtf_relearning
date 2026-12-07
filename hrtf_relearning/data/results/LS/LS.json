@@ -5,7 +5,10 @@
     "age": 24,
     "gender": "female",
     "gender_input": "f",
-    "recorded": "2026-08-25T09:50:12"
+    "recorded": "2026-08-25T09:50:12",
+    "birth_country": "germany",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "pilot/AH",
@@ -13,6 +16,7 @@
     "reason": "band",
     "timestamp": "2026-08-25T09:56:46"
   },
+  "donor_screen": {},
   "head_radius": null,
   "last_sequence": "LS_28.08_10-18_LS",
   "localization": {

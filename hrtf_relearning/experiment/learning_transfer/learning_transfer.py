@@ -81,7 +81,7 @@ EDIT THE CONFIG BLOCK BELOW PER PARTICIPANT.
 ------------------------------------------------------------------------------
 """
 
-SUBJECT_ID = ("TK")   # put this id into an open row of learning_transfer_block_order.csv
+SUBJECT_ID = ("MSc")   # put this id into an open row of learning_transfer_block_order.csv
 
 # %% imports and config #------------------------------------------------------
 import csv  # only for the block-order table below; the modification
@@ -1030,12 +1030,6 @@ def show_status(subject):
     print("-" * 70)
 
 
-
-
-
-
-
-
 # %% status check (rerun anytime) --------------------------------------------
 subject = hr.Subject(SUBJECT_ID)
 collect_demographics(subject)      # once per participant; skipped if on file
@@ -1108,8 +1102,6 @@ for key in FINAL_ORDER:
 # %% DAY 2 ONLY: baseline A -- trained ear, same loc (redo individually) -----
 baseline_A = run_phase("baseline_A", subject)
 donor_screening.check_baseline_A(baseline_A, subject)
-
-
 
 # %% days 3..: 1. PRE-training test --------------------------------------------
 subject = hr.Subject(SUBJECT_ID)

@@ -5,7 +5,10 @@
     "age": 26,
     "gender": "female",
     "gender_input": "f",
-    "recorded": "2026-10-12T17:05:28"
+    "recorded": "2026-10-12T17:05:28",
+    "birth_country": "germany",
+    "birth_city": "not stated",
+    "updated": "2026-12-03T13:03:41"
   },
   "active_donor": {
     "donor": "NR",

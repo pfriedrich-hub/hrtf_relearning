@@ -275,24 +275,28 @@ class Sensor:
         Disconnect the motion sensor.
         """
         if self.state:
-            board = self.state.device.board
-            # every step on its own: one failing must not skip the disconnect
-            steps = (
-                ('stop fusion', lambda: libmetawear.mbl_mw_sensor_fusion_stop(board)),
-                ('unsubscribe', lambda: libmetawear.mbl_mw_datasignal_unsubscribe(
-                    libmetawear.mbl_mw_sensor_fusion_get_data_signal(board, SensorFusionData.EULER_ANGLE))),
-                ('debug disconnect', lambda: libmetawear.mbl_mw_debug_disconnect(board)),
-            )
-            for name, step in steps:
-                try:
-                    step()
-                except Exception:
-                    logging.exception(f'motion sensor halt: {name} failed')
+            # Each step in its own try, so one failure doesn't skip the disconnect.
+            try:
+                libmetawear.mbl_mw_sensor_fusion_stop(self.state.device.board)
+            except Exception:
+                logging.exception('Motion sensor: fusion stop failed')
+            # unsubscribe to signal
+            try:
+                signal = libmetawear.mbl_mw_sensor_fusion_get_data_signal(self.state.device.board, SensorFusionData.EULER_ANGLE)
+                libmetawear.mbl_mw_datasignal_unsubscribe(signal)
+            except Exception:
+                logging.exception('Motion sensor: unsubscribe failed')
+            # disconnect
+            try:
+                libmetawear.mbl_mw_debug_disconnect(self.state.device.board)
+            except Exception:
+                logging.exception('Motion sensor: debug disconnect failed')
+            # while not sensor.device.is_connected:
             time.sleep(0.5)
             try:
                 self.state.device.disconnect()
             except Exception:
-                logging.exception('motion sensor halt: disconnect failed')
+                logging.exception('Motion sensor: device disconnect failed')
             self.state = None
             logging.info('Motion sensor disconnected')
 

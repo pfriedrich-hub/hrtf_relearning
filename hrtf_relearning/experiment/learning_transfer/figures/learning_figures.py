@@ -47,14 +47,34 @@ from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
 
 from hrtf_relearning.experiment.learning_transfer.figures import group_learning as gl
+extract_day = gl.extract_day   # applies gl.DATE_ALIAS (PT's final day)
 from hrtf_relearning.experiment.analysis.localization.plot.elevation_learning import (
-    extract_day, extract_seq_meta, trained_hemifield, transfer_block)
+    extract_seq_meta, trained_hemifield, transfer_block)
 from hrtf_relearning.utils import paths
 
 # --- configuration -----------------------------------------------------------
-#: the learning-curve group. New participants go here as soon as they start.
-SUBJECT_IDS = ('FS', 'IR', 'SH', 'PA', 'SK', 'DA', 'LP', 'JO', 'PT')
-#: participants deliberately kept off the curve, with the reason (printed on run)
+#: participants still mid-experiment who should appear on the screen figure.
+#: Add an id here as soon as the participant starts; once you have decided
+#: whether they learned, set the 'learner' column of the block-order CSV and
+#: remove them from this tuple.
+ACTIVE = ()
+
+
+def _learners_from_csv(path=gl.BLOCK_ORDER_CSV):
+    """Ids marked learner == 'yes' in the block-order CSV, in row order."""
+    import csv
+    with open(path, newline='') as f:
+        return tuple(r['subject'].strip() for r in csv.DictReader(f)
+                     if r.get('learner', '').strip() == 'yes')
+
+
+#: the learning-curve group: the CSV's learners plus ACTIVE. Who counts as a
+#: learner is decided in the 'learner' column of learning_transfer_block_order.csv
+#: (yes / no / dropped / running), not here.
+SUBJECT_IDS = _learners_from_csv() + tuple(s for s in ACTIVE
+                                           if s not in _learners_from_csv())
+#: why non-learners are kept off the curve (printed on run; the decision
+#: itself is the CSV's 'learner' column)
 EXCLUDED = {
     'LGL': 'not counted as a learner — EG trend only, polar error flat (2026-10-22)',
     # flat-noise training cohort (Jul-Sep); FS and IR are in

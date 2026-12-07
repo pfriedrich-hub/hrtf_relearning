@@ -168,6 +168,46 @@ width) / sweep rate. The grant's original design (semitone notch, 5 -> 18 kHz
 over 115 deg, 28 deg gap) fails this for the linear model too (gain 0.46,
 RMSE 18 deg).
 
+### Notch width check (2026-11-11, from the grant session; not a decision)
+
+Simulation with the cue as built here (one Gaussian notch, 15 dB, 8.2
+milli-oct/deg, set -50...+50 deg in 25 steps, gap filters +12.5...+41.7, flat
+base). Front end: 1-ERB gammatone-shaped bands, 3-20 kHz. Per presentation an
+unknown smooth source spectrum as in the ripple stimulus (3 dB rms, < 0.5
+ripples/oct) and 1 dB internal noise per band; overall level removed. No
+native map in the model. RMSE in the trained region for pooled templates /
+narrow detectors:
+
+| notch FWHM | depth left after auditory filtering | trained region | gap |
+|---|---|---|---|
+| 0.11 oct (as built) | 3.6 dB (2.3-4.4) | 15 / 17 deg | all read-outs answer near 0...+10 deg; accounts not separated |
+| 0.25 oct | 8.0 dB | 3 / 8 deg | partial |
+| 0.50 oct | 12.0 dB | 3 / 5 deg | templates: step from ~+8 to ~+46 deg mid-gap; linear read-outs (band levels, narrow and broad detectors): graded, close to the target |
+
+- With the 0.11-oct notch the cue is 2-4 dB at the output of the auditory
+  filters, about the size of the ripple stimulus's own spectral variation.
+  Candidate reason for the flat notch pilots (5 of 7); not shown -- the pilots
+  used noise, kept the own fine structure, and JP learned.
+- 0.11 oct is below the width gate edge_shift applies to own notches
+  (WIDTH_MIN_OCT = 0.17 oct at half depth, Moore et al. 1989).
+- At 0.5 oct the gap prediction no longer depends on detector width (channel
+  tuning in degrees = (0.15 + 0.5) / 0.0082 ~ 80 deg against a 30 deg gap), so
+  "depends on representation" in the predictions table reduces to templates
+  (step) vs linear readout (graded).
+- Cost: a 0.5-oct notch spans ~60 deg of elevation at this sweep rate -- a
+  different cue, closer to a slow tilt across elevation, and it overlaps the
+  ripple stimulus's variation band (< 0.5 ripples/oct) more than a narrow
+  notch does. 0.25 oct is the middle option.
+- Detectors: "narrow" = excitatory centre 0.15 oct + inhibition 0.2 oct wide,
+  0.1 oct below BF + wideband inhibition (cat type IV; Reiss & Young 2005),
+  rectified; "broad" = 1.2-oct centre. Ridge readout across 300 detectors.
+- Linear readout means linear across detectors; the detectors themselves may
+  be nonlinear across frequency (Paul, 2026-11-11). The band-level readout is
+  the special case with linear detectors.
+- Script and numbers: Claude outputs/readout_sets_2026-11-10/exp2_impl.py and
+  results/res_exp2_impl.json. Run with the grant's original geometry (16
+  milli-oct/deg): exp2.py, exp2c.py, exp2_gap_predictions.png, same folder.
+
 ## Gap
 
 - A band in **head-relative elevation**, all azimuths.
@@ -285,6 +325,13 @@ target draw, 35 % of logged training trials would even have started inside a
   separately, which would make the gate audible as a level change).
 - Ramp at gate transitions; hysteresis at the boundary; nearest-neighbour grid
   snapping moves the effective edges to grid points **[decided]**.
+  - Transition = pyBinSim's own filter crossfade (one block, ~21 ms)
+    **[decided 2026-11-04]**; no intermediate filters.
+  - Hysteresis 2 deg **[decided 2026-11-04 as starting point]**: once gated,
+    the gate opens only 2 deg past the edge of the gated cells (+10.4 /
+    +43.75). It only ever lengthens gating. Simulated: tracker jitter at an
+    edge otherwise switches filter and masker ~29 times in 3 s (once with
+    2 deg); cost ~3 % of samples gated that would not be.
 - **Gap masker [decided 2026-10-30, supervisor's recommendation]:** while the
   head-relative elevation is in the gap, a flat masker noise is added. The
   target keeps playing at its fixed position and is still rendered through
@@ -311,9 +358,22 @@ target draw, 35 % of logged training trials would even have started inside a
     +12 dB re the cue-band energy the gate removes (target power above the
     cutoff during the bursts); +0 and +6 dB were too weak. The white envelope
     differs from the target's on purpose, so the masker is heard as a
-    separate sound. Diotic, no HRIR, no reverb, no head tracking; continuous
-    over the burst train with 20 ms ramps. Still to confirm on the rig with
-    head tracking.
+    separate sound. Diotic, no HRIR, no reverb, no head tracking. Still to
+    confirm on the rig with head tracking.
+  - **Timing [decided 2026-11-04]: the masker pulses with the target**, not
+    continuous: a continuous masker would fill the silences between pulses and
+    blur the pulse rate, i.e. the target-distance feedback. (Replaces "a
+    temporal structure that does not share the target's envelope" above; the
+    cost is a higher fusion risk from shared onsets, to check by ear.)
+  - **Switching [decided 2026-11-04]:** the masker is the second channel of
+    every pulse file and plays on pyBinSim channel 1; it is made audible or
+    silent by that channel's filter (pass-through / all-zero, no reverb),
+    switched by the SAME gate decision that switches channel 0 between cue and
+    gated filter -- so masker and gating change together, mid-pulse included,
+    with pyBinSim's one-block crossfade (1024 samples, ~21 ms) as the ramp.
+    Order: entering the gap masker on first, leaving it cue filter first; if
+    the two messages straddle a block, the worst case is one block of masker
+    over a trained cue, never the low-pass unmasked.
   - The masker exists only in training. At test, gap targets are presented
     with their notch and no masker.
 - **Target draw [decided; corrected 2026-10-26, rewritten 2026-10-30]:** the
@@ -348,6 +408,15 @@ target draw, 35 % of logged training trials would even have started inside a
   deg never occurs in training; the markers help only if the response prior
   is tied to world locations rather than movement size. Each trial logs its
   start marker and direction.
+- **Draw details [decided 2026-11-04]:** uniform over the allowed grid
+  targets (no weighting by the last test's errors, unlike Exp 1); Exp 1's
+  minimum distance between successive targets kept but lowered from 30 to
+  20 deg (10 if 20 proves too restrictive); no target inside the 4 deg target
+  window around the start marker at onset (the marker-based form of Exp 1's
+  "never (0,0)").
+- **Marker colours:** orange at 0 for now (only pin available); planned green
+  centre, blue top (+15), red bottom (-15). canvas_markers.json keeps top and
+  bottom at p = 0 until their pins are on the canvas and measured.
 - Marker directions are measured once (calibrate on the centre mark, point
   the laser at each marker, read the tracker).
 - To test in the field: residual audibility of the gated band, whether the
@@ -473,6 +542,8 @@ experiment/linear_decoder/
   participants.csv
   synth_cue.py         cue set (grid -50...+50, or +60), probe filters, gated
                        filter; QC figure + listening examples
+  binsim_db.py         one pyBinSim database: cue + gated (custom 1) + masker
+                       channel (custom 2/3), one normalisation factor
   gap.py               relative gap; gate state (ramps, hysteresis); masker
                        on/off; target draw incl. start markers and the two
                        draw conditions
@@ -566,3 +637,5 @@ the design has to answer before the predictions can be stated firmly.
 2. Exact screen grid (3 x 12 proposed).
 3. Split of test trials between trained region, gap and probes.
 4. Gated-filter cutoff and level; masker band, level and ramps (field test).
+5. Notch width: 0.11 oct as built vs 0.25 / 0.5 oct (see Notch width check
+   under Cue, 2026-11-11).

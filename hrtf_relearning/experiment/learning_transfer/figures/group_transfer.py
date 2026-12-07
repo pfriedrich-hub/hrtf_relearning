@@ -43,8 +43,9 @@ from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 
 from hrtf_relearning.experiment.analysis.localization.plot.elevation_learning import (
-    extract_day, extract_seq_meta, transfer_block, trained_hemifield)
+    extract_seq_meta, transfer_block, trained_hemifield)
 from hrtf_relearning.experiment.learning_transfer.figures import group_learning as gl
+extract_day = gl.extract_day   # applies gl.DATE_ALIAS (PT's final day)
 from hrtf_relearning.utils import paths
 
 # --- configuration -----------------------------------------------------------

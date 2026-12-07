@@ -12,7 +12,6 @@ from hrtf_relearning.experiment.localization.localization_helpers.stimulus impor
     make_gapped_pinknoise, make_rippled_pinknoise, RMS_TILT, RMS_CUE, RIPPLE_CUE_MAX)
 from hrtf_relearning.experiment.localization.localization_helpers.make_sequence import make_sequence
 from pythonosc import udp_client
-from pynput import keyboard
 from hrtf_relearning.experiment.misc import audio_device
 from hrtf_relearning.experiment.misc import meta_motion
 from hrtf_relearning.hrtf.binsim.hrtf2binsim import hrtf2binsim
@@ -25,8 +24,9 @@ ROOT = hr.PATH
 
 
 class AbortRun(KeyboardInterrupt):
-    """Esc pressed during a run. A KeyboardInterrupt, so it unwinds exactly
-    like Ctrl+C would -- PyCharm's Python console never delivers Ctrl+C."""
+    """Raised from a button wait when Esc was pressed (PyCharm's Python
+    console never delivers Ctrl+C)."""
+
 
 class Localization:
     """
@@ -128,6 +128,11 @@ class Localization:
 
         self.binsim_worker = None
         self.motion_sensor = None
+        self.osc_client_1 = None
+        self.osc_client_2 = None
+        self._abort = threading.Event()
+        self._esc_listener = None
+
         try:
             self._start_esc_listener()
             logging.info('Press Esc to abort the run.')
@@ -176,31 +181,65 @@ class Localization:
         self._esc_listener.start()
 
     def shutdown(self):
-        """Mute and stop every pybinsim process, then disconnect the sensor.
-
-        Runs from run()'s finally on normal end, error or Ctrl+C. A second
-        Ctrl+C while it runs is ignored, so cleanup always completes. Safe to
-        call again by hand if a console was left in a bad state.
-        """
+        """Release everything run() started, so the next run can start from
+        the same console. SIGINT is ignored while this runs so a second
+        Ctrl+C cannot leave the worker or the sensor half torn down."""
         try:
-            old_handler = signal.signal(signal.SIGINT, signal.SIG_IGN)
+            previous = signal.signal(signal.SIGINT, signal.SIG_IGN)
         except ValueError:      # not the main thread
-            old_handler = None
+            previous = None
         try:
-            client = getattr(self, 'osc_client_2', None)
-            if client is not None:  # mute first so the stream stops cleanly
+            # 1. Esc listener
+            if getattr(self, '_esc_listener', None) is not None:
+                try:
+                    self._esc_listener.stop()
+                except Exception:
+                    logging.exception('Stopping the Esc listener failed')
+                self._esc_listener = None
+            # 2. mute before killing so the audio stream stops cleanly
+            if getattr(self, 'osc_client_2', None) is not None:
                 try:
                     self.osc_client_2.send_message('/pyBinSimLoudness', 0)
                     time.sleep(0.1)
                 except Exception:
                     pass
-            stop_binsim_worker(getattr(self, 'binsim_worker', None))
-            self.binsim_worker = None
-            halt_sensor(getattr(self, 'motion_sensor', None))
-            self.motion_sensor = None
+            # 3. pybinsim worker
+            worker = getattr(self, 'binsim_worker', None)
+            if worker is not None:
+                try:
+                    worker.terminate()
+                    worker.join(timeout=3)
+                    if worker.is_alive():  # SIGTERM wasn't enough — force-kill
+                        worker.kill()
+                        worker.join(timeout=3)
+                    logging.info(f'pybinsim stopped (alive={worker.is_alive()})')
+                except Exception:
+                    logging.exception('Stopping pybinsim failed')
+                self.binsim_worker = None
+            # 4. OSC client sockets
+            for name in ('osc_client_1', 'osc_client_2'):
+                client = getattr(self, name, None)
+                if client is not None:
+                    try:
+                        client._sock.close()
+                    except Exception:
+                        logging.exception(f'Closing {name} failed')
+                    setattr(self, name, None)
+            # 5. motion sensor (or the BLE scan, if it never connected)
+            if getattr(self, 'motion_sensor', None) is not None:
+                try:
+                    self.motion_sensor.halt()
+                except Exception:
+                    logging.exception('Motion sensor halt failed')
+                self.motion_sensor = None
+            else:
+                try:
+                    meta_motion.BleScanner.stop()
+                except Exception:
+                    logging.exception('Stopping the BLE scanner failed')
         finally:
-            if old_handler is not None:
-                signal.signal(signal.SIGINT, old_handler)
+            if previous is not None:
+                signal.signal(signal.SIGINT, previous)
 
     # Seconds to wait after pyBinSim reports its OSC receiver is up, to let the
     # audio stream open before the first sound is sent.
@@ -242,7 +281,7 @@ class Localization:
         self.play_stimulus()
         time.sleep(self.stim.duration)
         # get response
-        self.wait_for_button()
+        self.wait_for_button(abort=self._abort)
         response = self.motion_sensor.get_pose()
         progress = self.sequence.this_n / len(self.sequence.conditions) * 100
         logging.info(f'{progress:.1f}% | Target: {self.target} | Response: {response}')
@@ -348,7 +387,12 @@ class Localization:
         # is filled with whichever applies. `abort`: threading.Event; when set
         # (Esc), the wait raises AbortRun.
         pad = get_pad()
-        pad.wait('A', msg.format(key=pad.label('A')) if msg else None)
+
+        def tick():
+            if abort is not None and abort.is_set():
+                raise AbortRun('Run aborted (Esc).')
+
+        pad.wait('A', msg.format(key=pad.label('A')) if msg else None, tick=tick)
 
 if __name__ == "__main__":
 

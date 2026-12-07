@@ -3,21 +3,12 @@ import time
 import numpy
 from scipy.stats import zscore
 import logging
-import tempfile
-from pathlib import Path
-from hrtf_relearning.experiment.misc import proc_utils
 try:
     from mbientlab.warble import *
     from mbientlab.metawear import *
 except  ModuleNotFoundError:
     mbientlab = None
     logging.warning('Could not import mbientlab - working with motion sensor is disabled')
-
-# Python process currently connected to the sensor. A console that hung or was
-# closed without disconnecting keeps the COM port, so the next get_device()
-# kills that process first.
-SENSOR_OWNER_FILE = Path(tempfile.gettempdir()) / 'hrtf_metawear_owner.pid'
-
 
 class State:
     def __init__(self, device):
@@ -36,8 +27,6 @@ def get_device():
     Returns:
         (instance of Sensor): Object for handling the initialized sensor.
     """
-    proc_utils.kill_stale(SENSOR_OWNER_FILE, 'process holding the motion sensor')
-
     def handler(result):
         devices[result.mac] = result.name
     devices = {}
@@ -70,7 +59,6 @@ def get_device():
             device.connect()
         except:
             logging.debug('Connecting to motion sensor')
-    proc_utils.write_pid(SENSOR_OWNER_FILE)
     return device
 
 class Sensor:
@@ -306,7 +294,6 @@ class Sensor:
             except Exception:
                 logging.exception('motion sensor halt: disconnect failed')
             self.state = None
-            proc_utils.clear_pid(SENSOR_OWNER_FILE)
             logging.info('Motion sensor disconnected')
 
     def set_fusion_mode(self, fusion_mode):

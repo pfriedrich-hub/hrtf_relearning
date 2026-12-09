@@ -130,6 +130,9 @@ settings = dict(
     target_size=TARGET_SIZE_START,   # updated before every trial, see target_size_for
     target_time=0.5,
     min_dist=30,
+    # no target within this many deg of (0,0): the tracker is zeroed there at
+    # the start of every trial, so a nearby target is a near-free 2-point hit
+    min_origin_dist=15,
     game_time=90,
     trial_time=10,
     score_time=3,

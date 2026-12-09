@@ -22,6 +22,16 @@ def _is_origin(az, el, tol=1e-6):
     is calibrated to at trial start, so it would be an instant hit."""
     return abs(float(az)) < tol and abs(float(el)) < tol
 
+def _near_origin(az, el, radius=0.0):
+    """True if (az, el) lies within `radius` deg of (0,0) (same circular-az /
+    linear-el distance as min_dist), or is (0,0) itself. The head tracker is
+    zeroed at (0,0) at the start of every trial, so a target there or close by
+    is reached without searching -- an (almost) free 2-point hit.
+    radius=0 excludes only the exact origin (the old behaviour)."""
+    if _is_origin(az, el):
+        return True
+    return _az_el_distance_deg((0.0, 0.0), (az, el)) < float(radius)
+
 
 """2) Build sector → candidate index lists (intersected with training ranges)"""
 def _sources_in_sector_indices(sources_vp, center_az, center_el, az_size, el_size):
@@ -72,7 +82,8 @@ def _sample_sector_index(probs):
         p = p / p.sum()
     return int(numpy.random.choice(len(p), p=p))
 
-def _pick_target_from_sector(sources_vp, sector_indices, prev_target_deg, min_dist_deg, max_tries=200):
+def _pick_target_from_sector(sources_vp, sector_indices, prev_target_deg, min_dist_deg, max_tries=200,
+                             min_origin_dist=0.0):
     """
     Choose a random source within a sector that is at least min_dist away from prev_target.
     prev_target_deg is expected in (-180,180] az, elevation in degrees.
@@ -85,7 +96,7 @@ def _pick_target_from_sector(sources_vp, sector_indices, prev_target_deg, min_di
         az0, el0 = sources_vp[sector_indices[i], :2]  # az in 0..360
         az = _wrap180(az0)  # convert to (-180,180] to be consistent with your pipeline
         el = el0
-        if _is_origin(az, el):  # never target (0,0)
+        if _near_origin(az, el, min_origin_dist):  # never at/near the calibration pose
             continue
         if prev_target_deg is None or _az_el_distance_deg(prev_target_deg, (az, el)) >= min_dist_deg:
             return (float(az), float(el))
@@ -149,6 +160,7 @@ def set_target_probabilistic(target, settings, sequence, hrir, max_sector_hops=1
     Writes the chosen (az, el) in (-180,180] × deg into the shared `target`.
     """
     min_dist = settings['min_dist']
+    min_origin_dist = settings.get('min_origin_dist', 0.0)
     if not sequence:  # return default if no sequence was detected
         logging.debug('Could not load target probabilities. Returning random target.')
         return set_target(target, settings, hrir)
@@ -210,7 +222,8 @@ def set_target_probabilistic(target, settings, sequence, hrir, max_sector_hops=1
     for _ in range(max_sector_hops):
         s = _sample_sector_index(probs)
         cand_idx = candidates_per_sector[s]
-        picked = _pick_target_from_sector(sources, cand_idx, prev, min_dist)
+        picked = _pick_target_from_sector(sources, cand_idx, prev, min_dist,
+                                          min_origin_dist=min_origin_dist)
         if picked is not None:
             # success
             target[:] = picked  # already (-180,180] az; el linear
@@ -233,7 +246,7 @@ def set_target_probabilistic(target, settings, sequence, hrir, max_sector_hops=1
     numpy.random.shuffle(all_idx)
     for i in all_idx:
         az = _wrap180(sources[i, 0]); el = sources[i, 1]
-        if _is_origin(az, el):  # never target (0,0)
+        if _near_origin(az, el, min_origin_dist):  # never at/near the calibration pose
             continue
         if prev is None or _az_el_distance_deg(prev, (az, el)) >= min_dist:
             target[:] = (float(az), float(el))
@@ -255,9 +268,11 @@ def set_target(target, settings, hrir, note=None):
         else ((sources[:, 0] >= az_range[0]) | (sources[:, 0] <= az_range[1]))
     el_mask = (sources[:, 1] >= ele_range[0]) & (sources[:, 1] <= ele_range[1])
     candidates = sources[az_mask & el_mask, :2]
-    # drop the (0,0) source -- never a valid target (see _is_origin)
-    cand_az_wrapped = _wrap180(candidates[:, 0])
-    origin = (numpy.abs(cand_az_wrapped) < 1e-6) & (numpy.abs(candidates[:, 1]) < 1e-6)
+    # drop (0,0) and everything within min_origin_dist of it -- the trial's
+    # calibration pose, so an instant hit (see _near_origin)
+    min_origin_dist = settings.get('min_origin_dist', 0.0)
+    origin = numpy.array([_near_origin(a, e, min_origin_dist)
+                          for a, e in zip(_wrap180(candidates[:, 0]), candidates[:, 1])], dtype=bool)
     candidates = candidates[~origin]
     if candidates.shape[0] == 0:
         raise RuntimeError("No HRIR positions within the given ranges!")

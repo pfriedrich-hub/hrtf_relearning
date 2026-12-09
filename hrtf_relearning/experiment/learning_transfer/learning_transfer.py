@@ -1030,6 +1030,7 @@ def show_status(subject):
     print("-" * 70)
 
 
+
 # %% status check (rerun anytime) --------------------------------------------
 subject = hr.Subject(SUBJECT_ID)
 collect_demographics(subject)      # once per participant; skipped if on file

@@ -21,11 +21,15 @@ normalisation is available here):
     mechanism, a correlation against a stored representation of the listener's
     own ears, says should drive performance.
 
-    WHAT IT DOES AND DOES NOT DO (measured 2026-10-31, see EVIDENCE below).
-    It orders donors by the size of the ACUTE effect, within a listener: mean
-    Spearman +0.33 against retained elevation gain over 6 listeners with 4-6
-    screened donors each, positive in 5 and zero in 1. That is a real effect and
-    it is why this quantity is still computed.
+    WHAT IT DOES AND DOES NOT DO. A 2026-10-31 back-test on 40 screened
+    pairings put r_match at mean within-listener Spearman +0.33 against retained
+    elevation gain, 5 of 6 listeners positive, and this paragraph used to call
+    that a real effect. IT DID NOT REPLICATE: the 2026-12-02 back-test on 110
+    blocks and 21 listeners puts the same quantity at -0.06 within listener in
+    this band and +0.05 in 5.7-16 kHz. The n=40 result was a small-sample
+    artefact and the larger one stands. r_match NO LONGER SELECTS (see
+    SELECTION_MODE below); it is computed and reported as a description of how
+    far the composite sits from the listener's own detail, nothing more.
 
     It does NOT grade a listener's prospects, and the mid-range TARGET below is
     not supported by the only cohort in which relearning happened. The earmolds
@@ -133,6 +137,21 @@ DEFAULT_RESOLUTION = 'filterbank'
 # the same for everyone, so the manipulation is one sentence in the methods.
 # ---------------------------------------------------------------------------
 N_KEEP = 4                    # envelope coefficients kept (Kulkarni & Colburn 1998)
+# RECOMPUTED 2026-12-09 on the 33-recording pool (+ JK, LW):
+#
+#   per-EAR     n=2112 pairs | min -0.454 | Q1 0.260 | median 0.521 | Q3 0.669 | max 0.921
+#
+# BOOKKEEPING ONLY from here: with SELECTION_MODE = 'ridge' this constant no
+# longer picks anyone. It is kept current so that (a) the audit's check means
+# something, and (b) switching back to 'r_match' does not silently select
+# against a stale number. JK 1.01/5.7 deg (n=125), LW 0.90/9.7 (n=132), both
+# clean (no rebuild, head-radius residuals 21.1 and 14.8 us).
+#
+# Q1 is still falling: 0.431 (17) -> 0.396 (26) -> 0.348 (28) -> 0.303 (31) ->
+# 0.260 (33), against a Q3 that has not moved since October. Whatever the pool
+# is accumulating, it is not mid-range r_match -- which is consistent with
+# r_match not being the quantity that matters.
+#
 # RECOMPUTED 2026-12-02 on the 31-recording pool (+ ABI, MSc, TK). Measured:
 #
 #   per-EAR     n=1860 pairs | min -0.454 | Q1 0.303 | median 0.533 | Q3 0.678 | max 0.921
@@ -325,18 +344,28 @@ N_KEEP = 4                    # envelope coefficients kept (Kulkarni & Colburn 1
 # `experiment/learning_transfer/dev/donor_pool_audit.py` does this and the behavioural
 # qualification together, and prints both edits ready to paste. Run it after a
 # recording week; it changes nothing by itself.
-TARGET_R_MATCH = 0.533        # perturbation size: the median r_match between
+TARGET_R_MATCH = 0.521        # perturbation size: the median r_match between
                               # QUALIFIED donor ears, i.e. a typical difference
                               # between two people whose own cue demonstrably
                               # works.
-MAX_RIDGE_SLOPE = 0.5         # above this the old map can read the composite as
-                              # a coherent elevation and absorb it as a bias
+MAX_RIDGE_SLOPE = 0.8         # above this the old map can read the composite as
+                              # a coherent elevation and absorb it as a bias.
+                              # Was 0.5 until 2026-12-09 (see TARGET_RIDGE_SLOPE):
+                              # set it back to 0.5 to reproduce older rankings.
 TOLERANCE = 0.05              # half-width of the band around the target
 
 # ---------------------------------------------------------------------------
 # EVIDENCE for the three paragraphs above (added 2026-10-31). Two analyses, and
 # the numbers are quoted here rather than only in a scratch file so this comment
 # stands on its own.
+#
+# SUPERSEDED IN PART, 2026-12-02. Point 1 below was run on 40 pairings and 9
+# listeners; the ridge-slope back-test above used 110 blocks and 21 listeners of
+# the same kind and did not reproduce its r_match result (+0.33 within listener
+# here, -0.06 there). Take the larger one. What below still stands, because
+# nothing has re-tested it: the VSI results, the finding that retained gain and
+# impairment are one axis (rho -0.61 pooled, -0.77..-1.00 within listener), the
+# counts of pairings in and below the retained band, and point 2's mold null.
 #
 # 1. ACUTE EFFECT, WITHIN LISTENER. Every tagged day-1 screen on disk: 40
 #    pairings, 9 listeners, 4-6 donors each, 29-34 trials per block. Outcome =
@@ -457,8 +486,19 @@ BAND_RANK_BY = 'strength'
 # date. Subjects already run keep their donor (pinned by active_donor).
 SELECTION_MODE = 'ridge'
 RIDGE_BAND = (5657, 16000)
-TARGET_RIDGE_SLOPE = 0.425    # centre of the 0.35-0.50 bin above
-RIDGE_TOLERANCE = 0.075       # band = 0.35 .. 0.50, i.e. up to the gate
+# 2026-12-09 (Paul): target moved up from 0.425 because donors were mostly too
+# disruptive. Re-test on 115 screened pairings (22 listeners, trained ear,
+# retained = screen EG / native EG): 67 below 30%, 28 in 30-55%, 20 above.
+#     ridge 0.35-0.50  n=21  median 0.28  in band 24%  below 52%  above 24%
+#     ridge 0.50-0.65  n=15  median 0.36  in band 53%  below 27%  above 20%
+#     ridge 0.65-0.80  n=10  median 0.30  in band 30%  below 50%  above 20%
+# Small bins (retained SE ~0.2 at 35 trials): a direction, not an optimum.
+# Polar error flat (17-19 deg) across these bins. Analysis:
+# analysis_results/donor_prediction/ (build_donor_features.py, donor_ml.py).
+# Was 0.425 +/- 0.075 with MAX_RIDGE_SLOPE 0.5.
+TARGET_RIDGE_SLOPE = 0.575    # band = 0.50 .. 0.65
+RIDGE_TOLERANCE = 0.075
+MILD_RIDGE_WARN = 0.5         # warn if no candidate in the pool is milder than this
 
 MIN_CUE_GRADIENT = None       # DELIBERATELY OFF. `cue_gradient` is reported for
 MIN_CUE_MONOTONICITY = None   # every candidate but gates nothing, because over
@@ -1259,6 +1299,15 @@ def shortlist(subject_hrtf, candidates, target=TARGET_R_MATCH,
             and (min_cue_monotonicity is None
                  or row['cue_monotonicity'] >= min_cue_monotonicity))
 
+    if selection_mode == 'ridge' and max(r['ridge_slope'] for r in rows) <= MILD_RIDGE_WARN:
+        logger.warning(
+            'no candidate has ridge_slope > %.2f (mildest %.2f, donor %s) — in '
+            'past screens donors this disruptive mostly kept < 30%% of EG; '
+            'ranking cannot fix this, the pool has no mild donor for this '
+            'listener', MILD_RIDGE_WARN,
+            max(r['ridge_slope'] for r in rows),
+            max(rows, key=lambda r: r['ridge_slope'])['donor'])
+
     gate_on = not (min_cue_gradient is None and min_cue_monotonicity is None)
     readable = [row for row in rows if row['cue_ok']]
     unreadable = [row for row in rows if not row['cue_ok']]
@@ -1568,8 +1617,13 @@ DONOR_POOL = ('CO', 'pilot/AGV', 'pilot/SW', 'pilot/VD', 'pilot/AH', 'FS', 'FD',
                       # WEAKEST DETAIL IN THE POOL: 1.89 dB left, 2.46 right.
               'MSc',  # added 2026-12-02; EG 1.02 / 4.4 deg, n=128.
                       # NOT pilot/MSc -- different person, see the note above.
-              'TK')   # added 2026-12-02; EG 0.76 / 8.5 deg, n=126. Strongest
+              'TK',   # added 2026-12-02; EG 0.76 / 8.5 deg, n=126. Strongest
                       # detail added since TE: 4.03 dB left, 3.17 right.
+              'JK',   # added 2026-12-09; EG 1.01 / 5.7 deg, n=125.
+                      # Detail 2.94 left / 2.63 right.
+              'LW')   # added 2026-12-09; EG 0.90 / 9.7 deg, n=132. Detail
+                      # 2.82 / 2.88; monotonicity 0.93/0.97, the most
+                      # consistently mapped pair of ears in the pool.
 
 #: Donor EARS kept out of the pool while the recording itself stays in.
 #: Only meaningful with PER_EAR_SELECTION; a per-person pool cannot express it.

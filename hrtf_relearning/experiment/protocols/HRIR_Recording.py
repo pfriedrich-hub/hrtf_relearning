@@ -46,8 +46,8 @@ from hrtf_relearning.experiment.protocols.protocol_helpers import collect_demogr
 from hrtf_relearning.experiment.misc.system_volume import set_windows_volume
 import json
 
-SUBJECT_ID   = ('CA')          # edit per participant
-REFERENCE_ID = 'ref_17.11'   # fresh id -> step 0b records it; reused id -> loaded
+SUBJECT_ID   = ('NH')          # edit per participant
+REFERENCE_ID = 'ref_15.12'   # fresh id -> step 0b records it; reused id -> loaded
 # ref_17.11: new left mic (replaced 2026-11-17), ~4 dB less sensitive than the
 # right one, flat in shape. Participants recorded before that stay on ref_10.11.
 EQUALIZE_DOME = False        # subject AND reference; they must match. See step 0b.

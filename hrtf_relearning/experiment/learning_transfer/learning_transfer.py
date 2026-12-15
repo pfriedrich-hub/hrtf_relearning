@@ -107,17 +107,106 @@ from hrtf_relearning.utils import paths
 CSV_PATH = hr.PATH / "experiment" / "learning_transfer" / "learning_transfer_block_order.csv"
 
 
+_BLOCK_LABELS = {"A": "A: trained-ear / same-loc (baseline)",
+                 "B": "B: trained-ear / mirrored-loc",
+                 "C": "C: untrained-ear / same-loc",
+                 "D": "D: untrained-ear / mirrored-loc (main)"}
+_LATIN_ORDERS = {1: "A-B-D-C", 2: "B-C-A-D", 3: "C-D-B-A", 4: "D-A-C-B"}
+
+
+def _read_block_order(csv_path):
+    """Header + rows of the block-order table. Fails loudly on an Excel-mangled file."""
+    with open(csv_path, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        rows = list(reader)
+        header = reader.fieldnames or []
+    if "subject" not in header or "trained_ear" not in header:
+        raise ValueError(
+            f"{csv_path.name} has no 'subject'/'trained_ear' column -- probably saved by "
+            f"Excel with ';' as separator. Restore it from a .bak / .broken copy, and "
+            f"edit it in PyCharm or Notepad++, not Excel.")
+    return header, rows
+
+
+def _next_cycle_cell(rows):
+    """(ear, latin_order) after the last row, cycling left 1-4 then right 1-4."""
+    cells = [(e, o) for e in ("left", "right") for o in (1, 2, 3, 4)]
+    try:
+        last = (rows[-1]["trained_ear"].strip(), int(rows[-1]["latin_order"]))
+        return cells[(cells.index(last) + 1) % len(cells)]
+    except (IndexError, KeyError, ValueError):
+        return cells[0]
+
+
+def _register_subject(subject_id, csv_path):
+    """Put a new subject into the block-order table, after Enter at the console.
+
+    Takes the first row whose subject is '(assign)' (the pre-made counterbalance
+    cells); if there is none, appends a new row with the next ear x Latin-order
+    cell in the cycle. Only offered when the subject's native HRIR exists.
+    Returns True if the table was written.
+    """
+    sofa = paths.SOFA_DIR / subject_id / f"{subject_id}.sofa"
+    if not sofa.exists():
+        print(f"[!] '{subject_id}' is not in {csv_path.name} and has no HRIR at\n    {sofa}\n"
+              f"    -- typo in SUBJECT_ID, or record the HRIR first.")
+        return False
+    header, rows = _read_block_order(csv_path)
+    free = next((r for r in rows if r.get("subject", "").strip() == "(assign)"), None)
+    if free is not None:
+        row, where = free, f"open row {free['participant_id']}"
+    else:
+        ear, lo = _next_cycle_cell(rows)
+        ids = [int(r["participant_id"]) for r in rows
+               if str(r.get("participant_id", "")).strip().isdigit()]
+        row = dict.fromkeys(header, "")
+        row.update(cohort=rows[-1].get("cohort", "") if rows else "",
+                   participant_id=str(max(ids, default=0) + 1),
+                   trained_ear=ear, latin_order=str(lo), block_order=_LATIN_ORDERS[lo],
+                   status="open", analysis_set="open",
+                   stimulus=rows[-1].get("stimulus", "") if rows else "")
+        for i, b in enumerate(_LATIN_ORDERS[lo].split("-"), 1):
+            if f"block_{i}" in row:
+                row[f"block_{i}"] = _BLOCK_LABELS[b]
+        rows.append(row)
+        where = f"new row {row['participant_id']}"
+    print(f"'{subject_id}' is not in {csv_path.name} yet; HRIR found ({sofa.name}).")
+    print(f"  -> {where}: trained ear {row['trained_ear']}, "
+          f"Latin order {row['latin_order']} ({row['block_order']})")
+    if input("Press Enter to add it (anything else cancels): ").strip():
+        print("cancelled -- table unchanged")
+        return False
+    row["subject"] = subject_id
+    if "learner" in row:
+        row["learner"] = "running"
+    try:
+        with open(csv_path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=header, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+    except PermissionError:
+        print(f"[!] could not write {csv_path.name} -- is it open in Excel? Close it and rerun.")
+        return False
+    print(f"added {subject_id} to {csv_path.name}")
+    return True
+
+
 def _load_subject_params(subject_id, csv_path=CSV_PATH):
-    """Look up trained_ear and final block order for this subject."""
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
-            if row.get("subject", "").strip() == subject_id:
-                ear   = row["trained_ear"].strip()
+    """Look up trained_ear and final block order for this subject.
+
+    A subject that is not in the table yet but has a recorded HRIR is offered
+    the next counterbalance cell (Enter to accept) -- see _register_subject.
+    """
+    for attempt in (0, 1):
+        _, rows = _read_block_order(csv_path)
+        for row in rows:
+            if (row.get("subject") or "").strip() == subject_id:
+                ear = row["trained_ear"].strip()
                 order = [c.strip() for c in row["block_order"].split("-")]
                 return ear, order
-    raise ValueError(
-        f"Subject '{subject_id}' not found in the 'subject' column of\n  {csv_path}\n"
-        f"Add its id to a row there (replacing an '(assign)' cell) before running.")
+        if attempt or not _register_subject(subject_id, csv_path):
+            break
+    raise ValueError(f"Subject '{subject_id}' not found in the 'subject' column of\n  {csv_path}")
 
 
 TRAINED_EAR, FINAL_ORDER = _load_subject_params(SUBJECT_ID)

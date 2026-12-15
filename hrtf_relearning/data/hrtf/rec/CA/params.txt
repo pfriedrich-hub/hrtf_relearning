@@ -11,4 +11,4 @@ signal:
   samplerate: 48828
 highpass_frequency: 120
 equalize_dome: False
-datetime: 2026-12-14T13:29:25.110065
+datetime: 2026-12-15T12:53:54.729834

@@ -81,7 +81,7 @@ EDIT THE CONFIG BLOCK BELOW PER PARTICIPANT.
 ------------------------------------------------------------------------------
 """
 
-SUBJECT_ID = ("NH")   # put this id into an open row of learning_transfer_block_order.csv
+SUBJECT_ID = ("ARS")   # put this id into an open row of learning_transfer_block_order.csv
 
 # %% imports and config #------------------------------------------------------
 import csv  # only for the block-order table below; the modification
@@ -588,8 +588,8 @@ def screen_donors(subject=None, native=None, n=SCREEN_N, shuffle=True, review=Tr
     import random
     import matplotlib.pyplot as plt
     if load_native(quiet=True) is None:
-        raise RuntimeError("no native reference on file for "
-                           f"{SUBJECT_ID} -- run the native reference cell first")
+        print(f"WARNING: no native reference on file for {SUBJECT_ID} -- "
+              "screening anyway; the screen table needs it")
     subject = hr.Subject(SUBJECT_ID)
     if donors:
         rows = donor.shortlist(quiet=True)

@@ -496,6 +496,9 @@ RIDGE_BAND = (5657, 16000)
 # Polar error flat (17-19 deg) across these bins. Analysis:
 # analysis_results/donor_prediction/ (build_donor_features.py, donor_ml.py).
 # Was 0.425 +/- 0.075 with MAX_RIDGE_SLOPE 0.5.
+# 2026-12-16: first listeners screened under 0.575 (NH, CL, CA): most screen
+# donors kept > 55% of EG, but NH's baselines bit far harder than its screens
+# (ABI-L 0.26 -> -0.12, PT-L 0.49 -> 0.03 EG). Paul: keep 0.575 for now.
 TARGET_RIDGE_SLOPE = 0.575    # band = 0.50 .. 0.65
 RIDGE_TOLERANCE = 0.075
 MILD_RIDGE_WARN = 0.5         # warn if no candidate in the pool is milder than this

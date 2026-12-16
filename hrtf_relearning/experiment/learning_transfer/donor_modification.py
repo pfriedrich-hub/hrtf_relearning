@@ -51,6 +51,7 @@ import logging
 import re
 import shutil
 
+import numpy
 import slab
 
 import hrtf_relearning as hr
@@ -322,15 +323,85 @@ class DonorModification:
 
     # -- selection --------------------------------------------------------
 
+    @property
+    def shortlist_file(self):
+        """sofa/<id>/<id>_donor_shortlist.json -- the saved ranking."""
+        return self.sofa_dir / f"{self.subject_id}_donor_shortlist.json"
+
+    def _shortlist_settings(self):
+        """What the ranking depends on, stored beside it for comparison."""
+        return dict(pool=list(selection.DONOR_POOL),
+                    trained_ear=self.trained_ear,
+                    native_sofa=self.native_sofa,
+                    selection_mode=selection.SELECTION_MODE,
+                    target_ridge_slope=selection.TARGET_RIDGE_SLOPE,
+                    ridge_tolerance=selection.RIDGE_TOLERANCE,
+                    ridge_band=list(selection.RIDGE_BAND),
+                    max_ridge_slope=selection.MAX_RIDGE_SLOPE,
+                    target_r_match=selection.TARGET_R_MATCH,
+                    tolerance=selection.TOLERANCE,
+                    min_cue_gradient=selection.MIN_CUE_GRADIENT,
+                    min_cue_monotonicity=selection.MIN_CUE_MONOTONICITY)
+
+    def _save_shortlist(self, rows, reference=None):
+        def _plain(obj):
+            if hasattr(obj, "tolist"):          # numpy scalars and arrays
+                return obj.tolist()
+            raise TypeError(f"not JSON-serialisable: {type(obj).__name__}")
+        record = dict(computed=datetime.datetime.now().isoformat(timespec="seconds"),
+                      settings=self._shortlist_settings(),
+                      reference=None if reference is None else list(reference),
+                      rows=rows)
+        try:
+            self.shortlist_file.write_text(json.dumps(record, indent=1, default=_plain),
+                                           encoding="utf-8")
+        except Exception as exc:                       # noqa: BLE001
+            logging.warning("could not save the shortlist to %s: %s",
+                           self.shortlist_file, exc)
+
+    def _load_shortlist(self):
+        """``(rows, reference, record)`` from disk, or ``None``."""
+        if not self.shortlist_file.exists():
+            return None
+        try:
+            record = json.loads(self.shortlist_file.read_text(encoding="utf-8"))
+            rows = record["rows"]
+        except Exception as exc:                       # noqa: BLE001
+            logging.warning("unreadable shortlist %s (%s) -- rescoring",
+                           self.shortlist_file, exc)
+            return None
+        reference = record.get("reference")
+        if reference is not None:
+            reference = numpy.asarray(reference, dtype=float)
+        return rows, reference, record
+
     def shortlist(self, refresh=False, quiet=False):
         """This subject's candidate donors in rule order -- cached.
 
         ``[0]`` is the protocol pick, ``[1]`` and ``[2]`` are the alternates
         ``use_donor(rank=...)`` swaps to. Scoring the pool takes ~20 s, so it
-        is computed once and reused; pass ``refresh=True`` after editing
-        selection.DONOR_POOL.
+        is computed ONCE per subject and saved to :attr:`shortlist_file`; after
+        a console restart the saved ranking is read back instead of rescored.
+        That is also what keeps the ranking a subject was staged and screened
+        on fixed when DONOR_POOL grows later. ``refresh=True`` rescores (and
+        overwrites the file), e.g. after editing selection.DONOR_POOL for a
+        subject who has not been staged yet.
         """
         if self._shortlist is not None and not refresh:
+            return self._shortlist
+
+        saved = None if refresh else self._load_shortlist()
+        if saved is not None:
+            rows, reference, record = saved
+            self._shortlist = rows
+            if not quiet:
+                print(f"donor shortlist read from {self.shortlist_file.name} "
+                      f"(scored {record.get('computed', '?')}; "
+                      f"refresh=True to rescore)")
+                if record.get("settings") != self._shortlist_settings():
+                    print("  note: DONOR_POOL or the selection rule changed since "
+                          "then -- this is still the saved ranking")
+                selection.report(rows, reference)
             return self._shortlist
 
         own = self.own_hrtf()
@@ -344,6 +415,7 @@ class DonorModification:
         # actually carry the donor's detail, not to the ear average.
         self._shortlist = selection.shortlist(
             own, candidates, trained_ear=self.trained_ear)
+        reference = None
         if not quiet:
             # DONOR-DONOR PAIRS ONLY -- the listener must NOT be in the yardstick.
             # It answers "how far apart are two arbitrary people?", which is what
@@ -356,6 +428,7 @@ class DonorModification:
             # bottom 16.) This is also the definition TARGET_R_MATCH uses.
             reference, _ = selection.pairwise_r_match(candidates)
             selection.report(self._shortlist, reference)
+        self._save_shortlist(self._shortlist, reference)
         return self._shortlist
 
     def _pick(self, rows, rank=0, donor_id=None, donor_ear=None):

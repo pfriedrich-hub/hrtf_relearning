@@ -10,13 +10,20 @@
     "recorded": "2026-12-14T13:26:34"
   },
   "active_donor": {
-    "donor": "EM",
-    "donor_ear": "left",
-    "rank": 0,
-    "reason": "band",
-    "timestamp": "2026-12-15T13:13:40"
+    "donor": "LW",
+    "donor_ear": "right",
+    "rank": 3,
+    "reason": "screen 15.12 vs midline own-HRTF ref (EG 0.96, PE 8.3): EG 0.16, PE 20.6 (+12.3 deg) - only screened donor that bites (AH 0.63, EM-L 0.61, SH 0.86); full-field native not run; set 16.12 by Paul",
+    "timestamp": "2026-12-16T15:11:19"
   },
-  "donor_screen": {},
+  "donor_screen": {
+    "chosen": {
+      "donor": "LW",
+      "donor_ear": "right",
+      "screened": false,
+      "timestamp": "2026-12-16T15:11:19"
+    }
+  },
   "head_radius": 0.07732343917734653,
   "last_sequence": "CA_15.12_13-44_CA_donor_SH_env4_right",
   "localization": {

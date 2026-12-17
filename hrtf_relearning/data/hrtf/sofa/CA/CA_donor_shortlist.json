@@ -1,0 +1,1812 @@
+{
+ "computed": "2026-12-17T13:08:20",
+ "settings": {
+  "pool": [
+   "CO",
+   "pilot/AGV",
+   "pilot/SW",
+   "pilot/VD",
+   "pilot/AH",
+   "FS",
+   "FD",
+   "AS",
+   "FP",
+   "LS",
+   "NR",
+   "GM",
+   "LGL",
+   "PA",
+   "SH",
+   "AB",
+   "TE",
+   "AM",
+   "IK",
+   "DA",
+   "EM",
+   "MM",
+   "SK",
+   "LP",
+   "JO",
+   "SHE",
+   "DG",
+   "PT",
+   "ABI",
+   "MSc",
+   "TK",
+   "JK",
+   "LW"
+  ],
+  "trained_ear": "right",
+  "native_sofa": "CA",
+  "selection_mode": "ridge",
+  "target_ridge_slope": 0.575,
+  "ridge_tolerance": 0.075,
+  "ridge_band": [
+   5657,
+   16000
+  ],
+  "max_ridge_slope": 0.8,
+  "target_r_match": 0.521,
+  "tolerance": 0.05,
+  "min_cue_gradient": null,
+  "min_cue_monotonicity": null
+ },
+ "reference": null,
+ "rows": [
+  {
+   "donor": "EM",
+   "donor_ear": "left",
+   "donor_strength": 3.6801380039188434,
+   "cue_gradient": 1.0346324452943338,
+   "cue_monotonicity": 0.8255885952912377,
+   "cue_decodability": 0.929846207778524,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 1.0346324452943338,
+     "monotonicity": 0.8255885952912377,
+     "decodability": 0.929846207778524
+    }
+   },
+   "r_match": 0.24593000525423445,
+   "ridge_slope": 0.5544066197802404,
+   "ridge_slope_core": 0.46132069612239057,
+   "eligible": true,
+   "distance": 0.02059338021975954,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 0,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "PA",
+   "donor_ear": "left",
+   "donor_strength": 3.0001632190158856,
+   "cue_gradient": 0.7739071316062879,
+   "cue_monotonicity": 0.8289101687186503,
+   "cue_decodability": 0.9860639165451147,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.7739071316062879,
+     "monotonicity": 0.8289101687186503,
+     "decodability": 0.9860639165451147
+    }
+   },
+   "r_match": 0.3235614393573326,
+   "ridge_slope": 0.5789196276876815,
+   "ridge_slope_core": 0.6280312116173729,
+   "eligible": true,
+   "distance": 0.003919627687681504,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 1,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/AH",
+   "donor_ear": "right",
+   "donor_strength": 2.949799416992527,
+   "cue_gradient": 0.7669936919251258,
+   "cue_monotonicity": 0.752108383132935,
+   "cue_decodability": 0.8527507669927205,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7669936919251258,
+     "monotonicity": 0.752108383132935,
+     "decodability": 0.8527507669927205
+    }
+   },
+   "r_match": 0.5505602204285344,
+   "ridge_slope": 0.5789393855602563,
+   "ridge_slope_core": 0.4964567795180768,
+   "eligible": true,
+   "distance": 0.003939385560256303,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 2,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LW",
+   "donor_ear": "right",
+   "donor_strength": 2.879229145776972,
+   "cue_gradient": 0.9430551815416232,
+   "cue_monotonicity": 0.970907432740538,
+   "cue_decodability": 0.9474306897036721,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.9430551815416232,
+     "monotonicity": 0.970907432740538,
+     "decodability": 0.9474306897036721
+    }
+   },
+   "r_match": 0.3512644659554334,
+   "ridge_slope": 0.577325653301087,
+   "ridge_slope_core": 0.5264161769666029,
+   "eligible": true,
+   "distance": 0.0023256533010870273,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 3,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "SH",
+   "donor_ear": "right",
+   "donor_strength": 2.8473871189804156,
+   "cue_gradient": 0.8767376672066017,
+   "cue_monotonicity": 0.8284277725778195,
+   "cue_decodability": 0.9825404539357663,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.8767376672066017,
+     "monotonicity": 0.8284277725778195,
+     "decodability": 0.9825404539357663
+    }
+   },
+   "r_match": 0.48721519858142814,
+   "ridge_slope": 0.5614996220351046,
+   "ridge_slope_core": 0.6650441449086284,
+   "eligible": true,
+   "distance": 0.013500377964895338,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 4,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "AM",
+   "donor_ear": "right",
+   "donor_strength": 2.7295450590556998,
+   "cue_gradient": 0.5768437394674097,
+   "cue_monotonicity": 0.685232918136655,
+   "cue_decodability": 0.9176357438612095,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.5768437394674097,
+     "monotonicity": 0.685232918136655,
+     "decodability": 0.9176357438612095
+    }
+   },
+   "r_match": 0.566670925047782,
+   "ridge_slope": 0.5473859890586281,
+   "ridge_slope_core": 0.5771151493253638,
+   "eligible": true,
+   "distance": 0.027614010941371836,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 5,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "JK",
+   "donor_ear": "right",
+   "donor_strength": 2.6316935000231974,
+   "cue_gradient": 0.9330016635747905,
+   "cue_monotonicity": 0.9516331869345047,
+   "cue_decodability": 0.9404297921881271,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.9330016635747905,
+     "monotonicity": 0.9516331869345047,
+     "decodability": 0.9404297921881271
+    }
+   },
+   "r_match": 0.2547150831022628,
+   "ridge_slope": 0.5879092377106897,
+   "ridge_slope_core": 0.25102394372957904,
+   "eligible": true,
+   "distance": 0.012909237710689747,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 6,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LGL",
+   "donor_ear": "left",
+   "donor_strength": 2.6270279710838436,
+   "cue_gradient": 0.8140016519227053,
+   "cue_monotonicity": 0.8937552499580004,
+   "cue_decodability": 0.9790235526174351,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.8140016519227053,
+     "monotonicity": 0.8937552499580004,
+     "decodability": 0.9790235526174351
+    }
+   },
+   "r_match": 0.06535290162751499,
+   "ridge_slope": 0.610650647710423,
+   "ridge_slope_core": 0.13858191557236588,
+   "eligible": true,
+   "distance": 0.035650647710423033,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 7,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "AB",
+   "donor_ear": "left",
+   "donor_strength": 2.4250442826624075,
+   "cue_gradient": 0.7558201841816632,
+   "cue_monotonicity": 0.7989368085055322,
+   "cue_decodability": 1.0035891988520609,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.7558201841816632,
+     "monotonicity": 0.7989368085055322,
+     "decodability": 1.0035891988520609
+    }
+   },
+   "r_match": 0.5673643472035592,
+   "ridge_slope": 0.6176449839349506,
+   "ridge_slope_core": 0.9458169821110104,
+   "eligible": true,
+   "distance": 0.04264498393495064,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 8,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "NR",
+   "donor_ear": "left",
+   "donor_strength": 2.2219096006562173,
+   "cue_gradient": 0.7184159808921009,
+   "cue_monotonicity": 0.9032567739458086,
+   "cue_decodability": 0.9860047169269127,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.7184159808921009,
+     "monotonicity": 0.9032567739458086,
+     "decodability": 0.9860047169269127
+    }
+   },
+   "r_match": 0.3020068142012207,
+   "ridge_slope": 0.6068245763860323,
+   "ridge_slope_core": 0.4209816322824598,
+   "eligible": true,
+   "distance": 0.03182457638603231,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 9,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "AS",
+   "donor_ear": "right",
+   "donor_strength": 1.655078618726559,
+   "cue_gradient": 0.39065412331929,
+   "cue_monotonicity": 0.7281517747858018,
+   "cue_decodability": 0.9193876085628501,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.39065412331929,
+     "monotonicity": 0.7281517747858018,
+     "decodability": 0.9193876085628501
+    }
+   },
+   "r_match": 0.579849271050122,
+   "ridge_slope": 0.5876329481592398,
+   "ridge_slope_core": 0.40170448527387315,
+   "eligible": true,
+   "distance": 0.012632948159239876,
+   "in_band": true,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 10,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "SHE",
+   "donor_ear": "left",
+   "donor_strength": 3.3833863326438927,
+   "cue_gradient": 1.0610251704005136,
+   "cue_monotonicity": 0.9549235606115152,
+   "cue_decodability": 0.9316638580558918,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 1.0610251704005136,
+     "monotonicity": 0.9549235606115152,
+     "decodability": 0.9316638580558918
+    }
+   },
+   "r_match": 0.3851521125427764,
+   "ridge_slope": 0.6561926919945986,
+   "ridge_slope_core": 0.7562005803437243,
+   "eligible": true,
+   "distance": 0.08119269199459866,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 11,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "AM",
+   "donor_ear": "left",
+   "donor_strength": 2.5661220163695897,
+   "cue_gradient": 0.4653337853336673,
+   "cue_monotonicity": 0.5989152086783306,
+   "cue_decodability": 0.9105887939760052,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.4653337853336673,
+     "monotonicity": 0.5989152086783306,
+     "decodability": 0.9105887939760052
+    }
+   },
+   "r_match": 0.45947886477158145,
+   "ridge_slope": 0.49126694632237433,
+   "ridge_slope_core": 0.2772427886355086,
+   "eligible": true,
+   "distance": 0.08373305367762562,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 12,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "TK",
+   "donor_ear": "right",
+   "donor_strength": 3.1734174846965004,
+   "cue_gradient": 0.8408406753432163,
+   "cue_monotonicity": 0.7800945592435261,
+   "cue_decodability": 0.9772059023400677,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.8408406753432163,
+     "monotonicity": 0.7800945592435261,
+     "decodability": 0.9772059023400677
+    }
+   },
+   "r_match": 0.29612622011982015,
+   "ridge_slope": 0.6598345785068586,
+   "ridge_slope_core": 0.5281088420500416,
+   "eligible": true,
+   "distance": 0.0848345785068586,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 13,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "FP",
+   "donor_ear": "left",
+   "donor_strength": 3.107270136060153,
+   "cue_gradient": 0.8703702246849275,
+   "cue_monotonicity": 0.7904120767033865,
+   "cue_decodability": 0.973794253009598,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.8703702246849275,
+     "monotonicity": 0.7904120767033865,
+     "decodability": 0.973794253009598
+    }
+   },
+   "r_match": 0.5136519172403325,
+   "ridge_slope": 0.4877763641676356,
+   "ridge_slope_core": 0.4333236673512282,
+   "eligible": true,
+   "distance": 0.08722363583236437,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 14,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "EM",
+   "donor_ear": "right",
+   "donor_strength": 2.97779668576325,
+   "cue_gradient": 0.6375826035839791,
+   "cue_monotonicity": 0.7001967984256128,
+   "cue_decodability": 0.7245550791027768,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.6375826035839791,
+     "monotonicity": 0.7001967984256128,
+     "decodability": 0.7245550791027768
+    }
+   },
+   "r_match": 0.32242282144376716,
+   "ridge_slope": 0.6771164517169643,
+   "ridge_slope_core": 0.6525442195248138,
+   "eligible": true,
+   "distance": 0.10211645171696437,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 15,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "FP",
+   "donor_ear": "right",
+   "donor_strength": 3.080323855390824,
+   "cue_gradient": 0.7856571159540348,
+   "cue_monotonicity": 0.7225574195406438,
+   "cue_decodability": 0.8596727316839959,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7856571159540348,
+     "monotonicity": 0.7225574195406438,
+     "decodability": 0.8596727316839959
+    }
+   },
+   "r_match": 0.6373300421924671,
+   "ridge_slope": 0.7000486571528606,
+   "ridge_slope_core": 0.4649691685921755,
+   "eligible": true,
+   "distance": 0.12504865715286062,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 16,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/SW",
+   "donor_ear": "right",
+   "donor_strength": 2.5569363065141335,
+   "cue_gradient": 0.5721289016068508,
+   "cue_monotonicity": 0.8115079079367367,
+   "cue_decodability": 0.8929965713953217,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.5721289016068508,
+     "monotonicity": 0.8115079079367367,
+     "decodability": 0.8929965713953217
+    }
+   },
+   "r_match": 0.5673928806866818,
+   "ridge_slope": 0.7000947095225202,
+   "ridge_slope_core": 0.5298607067516821,
+   "eligible": true,
+   "distance": 0.12509470952252022,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 17,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/AH",
+   "donor_ear": "left",
+   "donor_strength": 2.4654208283702306,
+   "cue_gradient": 0.8473584843082853,
+   "cue_monotonicity": 0.8858953128374973,
+   "cue_decodability": 0.9070982118212663,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.8473584843082853,
+     "monotonicity": 0.8858953128374973,
+     "decodability": 0.9070982118212663
+    }
+   },
+   "r_match": 0.5125517082164817,
+   "ridge_slope": 0.4420896014834637,
+   "ridge_slope_core": 0.4841805300250352,
+   "eligible": true,
+   "distance": 0.13291039851653624,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 18,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LS",
+   "donor_ear": "left",
+   "donor_strength": 2.4235063992951824,
+   "cue_gradient": 0.8298327265759666,
+   "cue_monotonicity": 0.8748266013871889,
+   "cue_decodability": 0.9316309776012821,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.8298327265759666,
+     "monotonicity": 0.8748266013871889,
+     "decodability": 0.9316309776012821
+    }
+   },
+   "r_match": 0.4027839783511703,
+   "ridge_slope": 0.7104874984959599,
+   "ridge_slope_core": 0.6368563453678101,
+   "eligible": true,
+   "distance": 0.13548749849595998,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 19,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "FD",
+   "donor_ear": "left",
+   "donor_strength": 3.4770708632770915,
+   "cue_gradient": 1.1724053575842295,
+   "cue_monotonicity": 0.9531955744354045,
+   "cue_decodability": 1.000118349903389,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 1.1724053575842295,
+     "monotonicity": 0.9531955744354045,
+     "decodability": 1.000118349903389
+    }
+   },
+   "r_match": 0.6141013044612379,
+   "ridge_slope": 0.7123577871005119,
+   "ridge_slope_core": 0.7018005218545014,
+   "eligible": true,
+   "distance": 0.13735778710051194,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 20,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "FD",
+   "donor_ear": "right",
+   "donor_strength": 3.979278068434804,
+   "cue_gradient": 1.2447511759930918,
+   "cue_monotonicity": 0.9116351069191448,
+   "cue_decodability": 0.9755329704626963,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 1.2447511759930918,
+     "monotonicity": 0.9116351069191448,
+     "decodability": 0.9755329704626963
+    }
+   },
+   "r_match": 0.5834876744643483,
+   "ridge_slope": 0.42277954935375983,
+   "ridge_slope_core": 0.22981730849823856,
+   "eligible": true,
+   "distance": 0.15222045064624012,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 21,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/VD",
+   "donor_ear": "right",
+   "donor_strength": 3.4579490991767474,
+   "cue_gradient": 1.0999680408040442,
+   "cue_monotonicity": 0.845076439388485,
+   "cue_decodability": 0.9000907283481963,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 1.0999680408040442,
+     "monotonicity": 0.845076439388485,
+     "decodability": 0.9000907283481963
+    }
+   },
+   "r_match": 0.524941401889831,
+   "ridge_slope": 0.41766208769130925,
+   "ridge_slope_core": 0.9439138130518488,
+   "eligible": true,
+   "distance": 0.1573379123086907,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 22,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "IK",
+   "donor_ear": "left",
+   "donor_strength": 2.785132811554185,
+   "cue_gradient": 0.699587204266165,
+   "cue_monotonicity": 0.8834737322101425,
+   "cue_decodability": 0.9755329704626963,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.699587204266165,
+     "monotonicity": 0.8834737322101425,
+     "decodability": 0.9755329704626963
+    }
+   },
+   "r_match": 0.535176640049304,
+   "ridge_slope": 0.41063487101217194,
+   "ridge_slope_core": 0.36497442749159237,
+   "eligible": true,
+   "distance": 0.164365128987828,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 23,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LP",
+   "donor_ear": "left",
+   "donor_strength": 3.2732903994685763,
+   "cue_gradient": 1.0988562744008263,
+   "cue_monotonicity": 0.823107015143879,
+   "cue_decodability": 0.9456393585898969,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 1.0988562744008263,
+     "monotonicity": 0.823107015143879,
+     "decodability": 0.9456393585898969
+    }
+   },
+   "r_match": 0.34518598713727117,
+   "ridge_slope": 0.391252472015724,
+   "ridge_slope_core": 0.3456446421558213,
+   "eligible": true,
+   "distance": 0.18374752798427596,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 24,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "SH",
+   "donor_ear": "left",
+   "donor_strength": 3.024300139483619,
+   "cue_gradient": 0.6726767524947668,
+   "cue_monotonicity": 0.7169246646026833,
+   "cue_decodability": 0.9035221108847331,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.6726767524947668,
+     "monotonicity": 0.7169246646026833,
+     "decodability": 0.9035221108847331
+    }
+   },
+   "r_match": 0.38695947448221496,
+   "ridge_slope": 0.345624908949754,
+   "ridge_slope_core": 0.3858718680503657,
+   "eligible": true,
+   "distance": 0.22937509105024595,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 25,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LP",
+   "donor_ear": "right",
+   "donor_strength": 3.482191757026955,
+   "cue_gradient": 1.023781968835117,
+   "cue_monotonicity": 0.8495908032735738,
+   "cue_decodability": 0.921047393191679,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 1.023781968835117,
+     "monotonicity": 0.8495908032735738,
+     "decodability": 0.921047393191679
+    }
+   },
+   "r_match": 0.3375953650599716,
+   "ridge_slope": 0.3002407549806243,
+   "ridge_slope_core": 0.18614555281861472,
+   "eligible": true,
+   "distance": 0.27475924501937565,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 26,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "DG",
+   "donor_ear": "left",
+   "donor_strength": 2.2885036062948285,
+   "cue_gradient": 0.6434763928884462,
+   "cue_monotonicity": 0.8667842657258742,
+   "cue_decodability": 0.947463570158282,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.6434763928884462,
+     "monotonicity": 0.8667842657258742,
+     "decodability": 0.947463570158282
+    }
+   },
+   "r_match": 0.5098516748469579,
+   "ridge_slope": 0.2508463202084657,
+   "ridge_slope_core": 0.2719016510822851,
+   "eligible": true,
+   "distance": 0.32415367979153425,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 27,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "JK",
+   "donor_ear": "left",
+   "donor_strength": 2.939696335582983,
+   "cue_gradient": 0.7061881121058649,
+   "cue_monotonicity": 0.824047807617539,
+   "cue_decodability": 0.9755329704626963,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.7061881121058649,
+     "monotonicity": 0.824047807617539,
+     "decodability": 0.9755329704626963
+    }
+   },
+   "r_match": 0.025344695987311157,
+   "ridge_slope": 0.18079782930786628,
+   "ridge_slope_core": -0.12811016910814937,
+   "eligible": true,
+   "distance": 0.3942021706921337,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 28,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "MM",
+   "donor_ear": "right",
+   "donor_strength": 2.7332751149705294,
+   "cue_gradient": 0.7875362268637275,
+   "cue_monotonicity": 0.9372285021719827,
+   "cue_decodability": 0.9509410050644782,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7875362268637275,
+     "monotonicity": 0.9372285021719827,
+     "decodability": 0.9509410050644782
+    }
+   },
+   "r_match": 0.5046397700603066,
+   "ridge_slope": 0.16140228306287577,
+   "ridge_slope_core": -0.015898402799234275,
+   "eligible": true,
+   "distance": 0.4135977169371242,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 29,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "IK",
+   "donor_ear": "right",
+   "donor_strength": 2.7710394656688617,
+   "cue_gradient": 0.865426518161863,
+   "cue_monotonicity": 0.9369645042839658,
+   "cue_decodability": 0.943920374342866,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.865426518161863,
+     "monotonicity": 0.9369645042839658,
+     "decodability": 0.943920374342866
+    }
+   },
+   "r_match": 0.3738265813267205,
+   "ridge_slope": 0.13872007268134456,
+   "ridge_slope_core": 0.11587997198476738,
+   "eligible": true,
+   "distance": 0.4362799273186554,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 30,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/SW",
+   "donor_ear": "left",
+   "donor_strength": 2.084018037141897,
+   "cue_gradient": 0.5053489510287069,
+   "cue_monotonicity": 0.7455492356061153,
+   "cue_decodability": 0.9614990482014534,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.5053489510287069,
+     "monotonicity": 0.7455492356061153,
+     "decodability": 0.9614990482014534
+    }
+   },
+   "r_match": 0.3781232835351678,
+   "ridge_slope": 0.13155469889322857,
+   "ridge_slope_core": 0.28419104782386895,
+   "eligible": true,
+   "distance": 0.4434453011067714,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 31,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "ABI",
+   "donor_ear": "right",
+   "donor_strength": 2.457514972517541,
+   "cue_gradient": 0.7194183690149347,
+   "cue_monotonicity": 0.9067175462596301,
+   "cue_decodability": 0.9579353412890058,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7194183690149347,
+     "monotonicity": 0.9067175462596301,
+     "decodability": 0.9579353412890058
+    }
+   },
+   "r_match": 0.23510117094940391,
+   "ridge_slope": 0.06495732373523348,
+   "ridge_slope_core": -0.0034774349061964978,
+   "eligible": true,
+   "distance": 0.5100426762647665,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 32,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "AS",
+   "donor_ear": "left",
+   "donor_strength": 2.28332706642062,
+   "cue_gradient": 0.5310138718000277,
+   "cue_monotonicity": 0.8341133270933834,
+   "cue_decodability": 0.9719766027322304,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.5310138718000277,
+     "monotonicity": 0.8341133270933834,
+     "decodability": 0.9719766027322304
+    }
+   },
+   "r_match": 0.4618883448718397,
+   "ridge_slope": 0.03686162893373453,
+   "ridge_slope_core": -0.05965567726065208,
+   "eligible": true,
+   "distance": 0.5381383710662654,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 33,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "MM",
+   "donor_ear": "left",
+   "donor_strength": 2.281979307548609,
+   "cue_gradient": 0.48044856750685866,
+   "cue_monotonicity": 0.8154606763145895,
+   "cue_decodability": 0.9650546380409549,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.48044856750685866,
+     "monotonicity": 0.8154606763145895,
+     "decodability": 0.9650546380409549
+    }
+   },
+   "r_match": 0.38771794101721574,
+   "ridge_slope": 0.02459196539821779,
+   "ridge_slope_core": -0.04562097710844503,
+   "eligible": true,
+   "distance": 0.5504080346017821,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 34,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "MSc",
+   "donor_ear": "left",
+   "donor_strength": 2.7388620923869373,
+   "cue_gradient": 0.47249998288949097,
+   "cue_monotonicity": 0.7873377012983896,
+   "cue_decodability": 0.9580076881557503,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.47249998288949097,
+     "monotonicity": 0.7873377012983896,
+     "decodability": 0.9580076881557503
+    }
+   },
+   "r_match": 0.14878082877683133,
+   "ridge_slope": -0.010517798833876067,
+   "ridge_slope_core": -0.07722042597973272,
+   "eligible": true,
+   "distance": 0.585517798833876,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 35,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "PT",
+   "donor_ear": "right",
+   "donor_strength": 2.838240941854953,
+   "cue_gradient": 0.5302846413954522,
+   "cue_monotonicity": 0.6947560419516644,
+   "cue_decodability": 0.9088566624804317,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.5302846413954522,
+     "monotonicity": 0.6947560419516644,
+     "decodability": 0.9088566624804317
+    }
+   },
+   "r_match": 0.021267440005807416,
+   "ridge_slope": -0.012256516286974281,
+   "ridge_slope_core": 0.0017255455380483155,
+   "eligible": true,
+   "distance": 0.5872565162869743,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 36,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LGL",
+   "donor_ear": "right",
+   "donor_strength": 2.7583548889936655,
+   "cue_gradient": 0.8031502654633098,
+   "cue_monotonicity": 0.8959752321981425,
+   "cue_decodability": 0.9386516083228942,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.8031502654633098,
+     "monotonicity": 0.8959752321981425,
+     "decodability": 0.9386516083228942
+    }
+   },
+   "r_match": -0.10276929944750147,
+   "ridge_slope": -0.014067580606816897,
+   "ridge_slope_core": 0.012328887820226198,
+   "eligible": true,
+   "distance": 0.5890675806068169,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 37,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/VD",
+   "donor_ear": "left",
+   "donor_strength": 2.630321560974364,
+   "cue_gradient": 0.44795472083847365,
+   "cue_monotonicity": 0.5803705570355437,
+   "cue_decodability": 0.9684926065350166,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.44795472083847365,
+     "monotonicity": 0.5803705570355437,
+     "decodability": 0.9684926065350166
+    }
+   },
+   "r_match": 0.3430529596469973,
+   "ridge_slope": -0.08758692045608772,
+   "ridge_slope_core": -0.0613417563865659,
+   "eligible": true,
+   "distance": 0.6625869204560877,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 38,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "FS",
+   "donor_ear": "right",
+   "donor_strength": 2.7019129904829846,
+   "cue_gradient": 0.6191357790572417,
+   "cue_monotonicity": 0.6704466364269087,
+   "cue_decodability": 0.9211263260159482,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.6191357790572417,
+     "monotonicity": 0.6704466364269087,
+     "decodability": 0.9211263260159482
+    }
+   },
+   "r_match": 0.5921063089048643,
+   "ridge_slope": -0.1105848868012035,
+   "ridge_slope_core": 0.08949008951524928,
+   "eligible": true,
+   "distance": 0.6855848868012034,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 39,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "FS",
+   "donor_ear": "left",
+   "donor_strength": 2.6217920163820385,
+   "cue_gradient": 0.6238815012411822,
+   "cue_monotonicity": 0.7240670074639404,
+   "cue_decodability": 0.8965409465752555,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.6238815012411822,
+     "monotonicity": 0.7240670074639404,
+     "decodability": 0.8965409465752555
+    }
+   },
+   "r_match": 0.37482672008403606,
+   "ridge_slope": -0.11579445320297321,
+   "ridge_slope_core": -0.11935082093343898,
+   "eligible": true,
+   "distance": 0.6907944532029732,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 40,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "NR",
+   "donor_ear": "right",
+   "donor_strength": 2.005753041763623,
+   "cue_gradient": 0.3762476825436545,
+   "cue_monotonicity": 0.6749370005039961,
+   "cue_decodability": 0.9088106101107721,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.3762476825436545,
+     "monotonicity": 0.6749370005039961,
+     "decodability": 0.9088106101107721
+    }
+   },
+   "r_match": 0.28990292496091324,
+   "ridge_slope": -0.1175331706560715,
+   "ridge_slope_core": -0.02279404832691777,
+   "eligible": true,
+   "distance": 0.6925331706560715,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 41,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "DA",
+   "donor_ear": "right",
+   "donor_strength": 3.0527647242496854,
+   "cue_gradient": 0.9749802988795103,
+   "cue_monotonicity": 0.8572275421796627,
+   "cue_decodability": 0.9035221108847331,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.9749802988795103,
+     "monotonicity": 0.8572275421796627,
+     "decodability": 0.9035221108847331
+    }
+   },
+   "r_match": 0.27204045998548354,
+   "ridge_slope": -0.13314869794633075,
+   "ridge_slope_core": -0.37538697433760704,
+   "eligible": true,
+   "distance": 0.7081486979463307,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 42,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "TE",
+   "donor_ear": "left",
+   "donor_strength": 3.436502554854398,
+   "cue_gradient": 1.1403211117589573,
+   "cue_monotonicity": 0.9162670698634412,
+   "cue_decodability": 0.9562295042905173,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 1.1403211117589573,
+     "monotonicity": 0.9162670698634412,
+     "decodability": 0.9562295042905173
+    }
+   },
+   "r_match": 0.294957235020154,
+   "ridge_slope": -0.14199356490283543,
+   "ridge_slope_core": -0.18764086117487264,
+   "eligible": true,
+   "distance": 0.7169935649028354,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 43,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/AGV",
+   "donor_ear": "left",
+   "donor_strength": 2.0439518369896255,
+   "cue_gradient": 0.4634154553966564,
+   "cue_monotonicity": 0.791686466508268,
+   "cue_decodability": 0.9666815422151742,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.4634154553966564,
+     "monotonicity": 0.791686466508268,
+     "decodability": 0.9666815422151742
+    }
+   },
+   "r_match": 0.37610602371844104,
+   "ridge_slope": -0.1454446806454397,
+   "ridge_slope_core": -0.18584294410357258,
+   "eligible": true,
+   "distance": 0.7204446806454397,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 44,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "DG",
+   "donor_ear": "right",
+   "donor_strength": 1.919791818012426,
+   "cue_gradient": 0.3956382474771518,
+   "cue_monotonicity": 0.7686130510955913,
+   "cue_decodability": 0.943920374342866,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.3956382474771518,
+     "monotonicity": 0.7686130510955913,
+     "decodability": 0.943920374342866
+    }
+   },
+   "r_match": 0.5291984937420786,
+   "ridge_slope": -0.17547644962721765,
+   "ridge_slope_core": -0.14740704932280335,
+   "eligible": true,
+   "distance": 0.7504764496272176,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 45,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "JO",
+   "donor_ear": "right",
+   "donor_strength": 2.6058619715026126,
+   "cue_gradient": 0.701382907480721,
+   "cue_monotonicity": 0.8690018479852163,
+   "cue_decodability": 0.9544381731767421,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.701382907480721,
+     "monotonicity": 0.8690018479852163,
+     "decodability": 0.9544381731767421
+    }
+   },
+   "r_match": 0.27351799991781506,
+   "ridge_slope": -0.1964791421738524,
+   "ridge_slope_core": -0.17717567600167358,
+   "eligible": true,
+   "distance": 0.7714791421738524,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 46,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "PT",
+   "donor_ear": "left",
+   "donor_strength": 2.755705122371206,
+   "cue_gradient": 0.502877101962862,
+   "cue_monotonicity": 0.602779177766578,
+   "cue_decodability": 0.8982928112768959,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.502877101962862,
+     "monotonicity": 0.602779177766578,
+     "decodability": 0.8982928112768959
+    }
+   },
+   "r_match": -0.1508730332495998,
+   "ridge_slope": -0.21755420625373917,
+   "ridge_slope_core": 0.44748335269736417,
+   "eligible": true,
+   "distance": 0.7925542062537392,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 47,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "TE",
+   "donor_ear": "right",
+   "donor_strength": 3.2551079821818947,
+   "cue_gradient": 0.7624198868583981,
+   "cue_monotonicity": 0.837468500251998,
+   "cue_decodability": 0.9877829007921457,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7624198868583981,
+     "monotonicity": 0.837468500251998,
+     "decodability": 0.9877829007921457
+    }
+   },
+   "r_match": 0.13126542328015536,
+   "ridge_slope": -0.22621488839811316,
+   "ridge_slope_core": -0.3630449392688384,
+   "eligible": true,
+   "distance": 0.8012148883981132,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 48,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LS",
+   "donor_ear": "right",
+   "donor_strength": 2.363165719000802,
+   "cue_gradient": 0.6233453976946726,
+   "cue_monotonicity": 0.8037055703554372,
+   "cue_decodability": 0.8667262675267255,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.6233453976946726,
+     "monotonicity": 0.8037055703554372,
+     "decodability": 0.8667262675267255
+    }
+   },
+   "r_match": 0.42666140375349954,
+   "ridge_slope": -0.23502028894248328,
+   "ridge_slope_core": -0.08594686903332598,
+   "eligible": true,
+   "distance": 0.8100202889424832,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 49,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "pilot/AGV",
+   "donor_ear": "right",
+   "donor_strength": 2.078728666654296,
+   "cue_gradient": 0.4330826047177705,
+   "cue_monotonicity": 0.688576091391269,
+   "cue_decodability": 0.8859573621656527,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.4330826047177705,
+     "monotonicity": 0.688576091391269,
+     "decodability": 0.8859573621656527
+    }
+   },
+   "r_match": 0.3636170517149333,
+   "ridge_slope": -0.25070160180846945,
+   "ridge_slope_core": -0.2700445343927829,
+   "eligible": true,
+   "distance": 0.8257016018084694,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 50,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "ABI",
+   "donor_ear": "left",
+   "donor_strength": 1.8879652232646817,
+   "cue_gradient": 0.6230900929358718,
+   "cue_monotonicity": 0.7967000263997889,
+   "cue_decodability": 0.9404100589820601,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.6230900929358718,
+     "monotonicity": 0.7967000263997889,
+     "decodability": 0.9404100589820601
+    }
+   },
+   "r_match": 0.38430321440925047,
+   "ridge_slope": -0.2561216721859623,
+   "ridge_slope_core": -0.1982178596269507,
+   "eligible": true,
+   "distance": 0.8311216721859622,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 51,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "SHE",
+   "donor_ear": "right",
+   "donor_strength": 3.188309934205726,
+   "cue_gradient": 0.9000791015753327,
+   "cue_monotonicity": 0.8892048863609093,
+   "cue_decodability": 0.9105690607699376,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.9000791015753327,
+     "monotonicity": 0.8892048863609093,
+     "decodability": 0.9105690607699376
+    }
+   },
+   "r_match": 0.3213413061646755,
+   "ridge_slope": -0.26835186930934424,
+   "ridge_slope_core": -0.33858454502207425,
+   "eligible": true,
+   "distance": 0.8433518693093442,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 52,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "CO",
+   "donor_ear": "right",
+   "donor_strength": 2.5530085379284704,
+   "cue_gradient": 0.6673096790586751,
+   "cue_monotonicity": 0.7410420716634267,
+   "cue_decodability": 0.9422013900958354,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.6673096790586751,
+     "monotonicity": 0.7410420716634267,
+     "decodability": 0.9422013900958354
+    }
+   },
+   "r_match": 0.1387795520760996,
+   "ridge_slope": -0.26839133572147894,
+   "ridge_slope_core": -0.29471543261527017,
+   "eligible": true,
+   "distance": 0.8433913357214788,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 53,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "GM",
+   "donor_ear": "right",
+   "donor_strength": 2.481083880557649,
+   "cue_gradient": 0.5675406806645918,
+   "cue_monotonicity": 0.7481580147358822,
+   "cue_decodability": 0.9053594943681679,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.5675406806645918,
+     "monotonicity": 0.7481580147358822,
+     "decodability": 0.9053594943681679
+    }
+   },
+   "r_match": 0.3940498051881733,
+   "ridge_slope": -0.28079257040844935,
+   "ridge_slope_core": -0.11232360425430164,
+   "eligible": true,
+   "distance": 0.8557925704084492,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 54,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "SK",
+   "donor_ear": "right",
+   "donor_strength": 2.775611540143309,
+   "cue_gradient": 0.7048700950060383,
+   "cue_monotonicity": 0.8042575659394725,
+   "cue_decodability": 0.9017702461830924,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7048700950060383,
+     "monotonicity": 0.8042575659394725,
+     "decodability": 0.9017702461830924
+    }
+   },
+   "r_match": 0.23999130923460427,
+   "ridge_slope": -0.298087615533605,
+   "ridge_slope_core": -0.3279417609942696,
+   "eligible": true,
+   "distance": 0.8730876155336049,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 55,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "MSc",
+   "donor_ear": "right",
+   "donor_strength": 2.8994122749858255,
+   "cue_gradient": 0.7108225628019205,
+   "cue_monotonicity": 0.8625746994024048,
+   "cue_decodability": 0.921047393191679,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7108225628019205,
+     "monotonicity": 0.8625746994024048,
+     "decodability": 0.921047393191679
+    }
+   },
+   "r_match": 0.11122756042868857,
+   "ridge_slope": -0.3368326803204339,
+   "ridge_slope_core": -0.3385384926524149,
+   "eligible": true,
+   "distance": 0.9118326803204339,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 56,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "LW",
+   "donor_ear": "left",
+   "donor_strength": 2.818149104316645,
+   "cue_gradient": 0.9447897859242045,
+   "cue_monotonicity": 0.9359037127702979,
+   "cue_decodability": 0.8842646970822138,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.9447897859242045,
+     "monotonicity": 0.9359037127702979,
+     "decodability": 0.8842646970822138
+    }
+   },
+   "r_match": 0.49931797650346565,
+   "ridge_slope": -0.4227861353112847,
+   "ridge_slope_core": 0.09475888020172862,
+   "eligible": true,
+   "distance": 0.9977861353112847,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 57,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "DA",
+   "donor_ear": "left",
+   "donor_strength": 3.05159384789408,
+   "cue_gradient": 0.959920238575735,
+   "cue_monotonicity": 0.8686442508459933,
+   "cue_decodability": 0.9631975213514525,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.959920238575735,
+     "monotonicity": 0.8686442508459933,
+     "decodability": 0.9631975213514525
+    }
+   },
+   "r_match": 0.22874640846032782,
+   "ridge_slope": -0.46830186043186817,
+   "ridge_slope_core": -0.44377568060937733,
+   "eligible": true,
+   "distance": 1.043301860431868,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 58,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "PA",
+   "donor_ear": "right",
+   "donor_strength": 3.0924235983579824,
+   "cue_gradient": 0.7654673007170166,
+   "cue_monotonicity": 0.9146350829193367,
+   "cue_decodability": 0.9614719511468967,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.7654673007170166,
+     "monotonicity": 0.9146350829193367,
+     "decodability": 0.9614719511468967
+    }
+   },
+   "r_match": 0.4278532182444417,
+   "ridge_slope": 0.8861086665231735,
+   "ridge_slope_core": 0.9896203089420879,
+   "eligible": false,
+   "distance": 0.3111086665231736,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 59,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "CO",
+   "donor_ear": "left",
+   "donor_strength": 2.6834032075123364,
+   "cue_gradient": 0.9639325981935696,
+   "cue_monotonicity": 0.8691602467180264,
+   "cue_decodability": 0.9527191889297113,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.9639325981935696,
+     "monotonicity": 0.8691602467180264,
+     "decodability": 0.9527191889297113
+    }
+   },
+   "r_match": 0.08903656516006357,
+   "ridge_slope": 0.9001894190450404,
+   "ridge_slope_core": 0.9423000807926794,
+   "eligible": false,
+   "distance": 0.3251894190450404,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 60,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "SK",
+   "donor_ear": "left",
+   "donor_strength": 2.704074005187379,
+   "cue_gradient": 0.7970655841681649,
+   "cue_monotonicity": 0.8889240886072911,
+   "cue_decodability": 0.9315980724801647,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 0.7970655841681649,
+     "monotonicity": 0.8889240886072911,
+     "decodability": 0.9315980724801647
+    }
+   },
+   "r_match": 0.2925965233615918,
+   "ridge_slope": 0.9107072178789165,
+   "ridge_slope_core": 0.7159799404067045,
+   "eligible": false,
+   "distance": 0.33570721787891655,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 61,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "TK",
+   "donor_ear": "left",
+   "donor_strength": 4.026339839486643,
+   "cue_gradient": 1.02820134049094,
+   "cue_monotonicity": 0.780795353637171,
+   "cue_decodability": 1.0509423074560789,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 1.02820134049094,
+     "monotonicity": 0.780795353637171,
+     "decodability": 1.0509423074560789
+    }
+   },
+   "r_match": 0.2743979632174633,
+   "ridge_slope": 0.9157917990867575,
+   "ridge_slope_core": 0.7543171444906297,
+   "eligible": false,
+   "distance": 0.3407917990867575,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 62,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "AB",
+   "donor_ear": "right",
+   "donor_strength": 2.784330713418004,
+   "cue_gradient": 0.8457518963905561,
+   "cue_monotonicity": 0.9030743754049969,
+   "cue_decodability": 0.9632369877635871,
+   "cue_ear": "right",
+   "cue_per_ear": {
+    "right": {
+     "gradient": 0.8457518963905561,
+     "monotonicity": 0.9030743754049969,
+     "decodability": 0.9632369877635871
+    }
+   },
+   "r_match": 0.709702871008403,
+   "ridge_slope": 1.0439480205645666,
+   "ridge_slope_core": 1.166848623270946,
+   "eligible": false,
+   "distance": 0.46894802056456664,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 63,
+   "tier": "band",
+   "fallback": false
+  },
+  {
+   "donor": "JO",
+   "donor_ear": "left",
+   "donor_strength": 3.4893448276009855,
+   "cue_gradient": 1.3775953571260362,
+   "cue_monotonicity": 0.9256509947920417,
+   "cue_decodability": 1.0246642629319476,
+   "cue_ear": "left",
+   "cue_per_ear": {
+    "left": {
+     "gradient": 1.3775953571260362,
+     "monotonicity": 0.9256509947920417,
+     "decodability": 1.0246642629319476
+    }
+   },
+   "r_match": 0.5379879622077998,
+   "ridge_slope": 1.22996197756522,
+   "ridge_slope_core": 1.026370099930436,
+   "eligible": false,
+   "distance": 0.65496197756522,
+   "in_band": false,
+   "selection_mode": "ridge",
+   "cue_ok": true,
+   "rank": 64,
+   "tier": "band",
+   "fallback": false
+  }
+ ]
+}

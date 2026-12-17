@@ -81,7 +81,7 @@ EDIT THE CONFIG BLOCK BELOW PER PARTICIPANT.
 ------------------------------------------------------------------------------
 """
 
-SUBJECT_ID = ("ARS")   # put this id into an open row of learning_transfer_block_order.csv
+SUBJECT_ID = ("CA")   # put this id into an open row of learning_transfer_block_order.csv
 
 # %% imports and config #------------------------------------------------------
 import csv  # only for the block-order table below; the modification
@@ -1157,9 +1157,7 @@ screen_rows = show_screen()
 # build_donor_sofa() -- it defaults to rank=0 and would undo this choice.
 # FILL IN from the screen table, then run (left as a template in this copy so
 # the previous participant's choice cannot be applied by accident):
-use_donor(donor_id="??", donor_ear="??",
-          reason="EG ... (..% retained), impairment +.. deg -- ...")
-subject = hr.Subject(SUBJECT_ID)
+srgt
 
 # %% day 1: ONLY if the donor was never staged -------------------------------
 # build_donor_sofa(overwrite=False, donor_id="GM", donor_ear="right")
